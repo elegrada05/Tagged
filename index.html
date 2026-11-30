@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tagged – scan your clothes</title>
+<meta name="theme-color" content="#fdf8f2">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Inter+Tight:wght@700;800;900&family=Playfair+Display:ital,wght@1,800;1,900&display=swap" rel="stylesheet">
+<style>:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1211);--ink:light-dark(#111413,#eef1ef);--soft:light-dark(#646d68,#9ea7a2);--line:light-dark(#e6e9e7,#262d2a);--card:light-dark(#f5f7f6,#171c1a);--g:#1f9d55;--o:#f08a12;--r:#e5432f;--ex:#1f9d55;--gd:#7ac142}*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}.wrap{max-width:520px;margin:0 auto;padding:22px max(5vw,18px) 56px}header{display:flex;align-items:center;gap:9px}.logo{width:30px;height:30px;flex:none}.brand{font-weight:800;font-size:22px;line-height:1;letter-spacing:-.4px}h1{font-weight:800;font-size:clamp(30px,8vw,40px);line-height:1.04;margin:34px 0 10px;text-wrap:balance;letter-spacing:-.5px}.lead{color:var(--soft);margin:0 0 26px;font-size:17px}.scan{position:relative;display:flex;align-items:center;justify-content:center;gap:12px;min-height:64px;border-radius:32px;background:var(--ink);color:var(--bg);font-weight:800;font-size:19px;cursor:pointer}.scan:focus-within{outline:3px solid var(--g);outline-offset:3px}.scan input,.btn input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}.scan svg{width:26px;height:26px}.hint{font-size:14px;color:var(--soft);text-align:center;margin:10px 0 0}.how{margin-top:16px}.how summary{list-style:none;cursor:pointer;color:var(--soft);font-size:15px;text-align:center;padding:8px;min-height:40px}.how summary::-webkit-details-marker{display:none}.how summary u{text-underline-offset:3px}.how ol{margin:8px 0 0;padding:16px 16px 16px 36px;background:var(--card);border-radius:14px;font-size:15px}.how li{margin:4px 0}.demohead{margin:34px 0 10px;font-size:14px;color:var(--soft)}.demos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}@media(max-width:430px){.demos{grid-template-columns:repeat(2,minmax(0,1fr))}}.demo{position:relative;background:var(--bg);border:1px solid var(--line);border-radius:5px;padding:12px 6px 10px;text-align:center;cursor:pointer;color:var(--ink);font:11.5px/1.35 inherit;font-family:inherit;min-height:100px}.demo::before{content:"";position:absolute;inset:4px;border:1px dashed var(--line);border-radius:3px;pointer-events:none}.demo strong{display:block;font-weight:800;font-size:13px;margin-bottom:5px;letter-spacing:.3px}.demo:focus-visible{outline:3px solid var(--g);outline-offset:2px}.status{margin-top:22px;display:none;gap:14px;align-items:center;padding:12px;border-radius:14px;background:var(--card);font-size:15px}.status.on{display:flex}.thumb{position:relative;flex:none;width:60px;height:60px;border-radius:10px;overflow:hidden;background:var(--line)}.thumb img{width:100%;height:100%;object-fit:cover}.thumb i{position:absolute;left:0;right:0;height:3px;background:var(--g);box-shadow:0 0 8px var(--g);animation:sweep 1.3s ease-in-out infinite alternate}@keyframes sweep{from{top:4%}to{top:94%}}.status.err{background:light-dark(#fdeae6,#33180f)}.status.err i{display:none}.home[hidden]{display:none}.back{background:none;border:0;color:var(--soft);font:500 15px inherit;font-family:inherit;padding:10px 0;cursor:pointer;min-height:44px}h2{font-weight:800;font-size:19px;line-height:1.2;margin:40px 0 8px}h3{font-weight:800;font-size:20px;line-height:1.2;margin:28px 0 6px}.rows{border-top:1px solid var(--line)}.rows>details{border-bottom:1px solid var(--line)}.rows summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto 14px;gap:12px;align-items:center;padding:15px 0;min-height:56px}.rows summary::-webkit-details-marker{display:none}.rows summary::after{content:"";width:8px;height:8px;border-right:2px solid var(--soft);border-bottom:2px solid var(--soft);transform:rotate(45deg);transition:transform .2s}.rows details[open] summary::after{transform:rotate(-135deg)}.rows summary b{display:block;font-weight:800;font-size:17px}.rows summary span{display:block;font-size:14px;color:var(--soft)}.badge{font-weight:700;font-size:13px;color:#fff;background:var(--c);padding:3px 10px;border-radius:11px;white-space:nowrap}.body{padding:0 0 16px}.kv{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:10px 0;border-top:1px solid var(--line)}.kv:first-child{border-top:0}.kv b{font-weight:600;font-size:15px}.kv .dot{width:10px;height:10px;border-radius:50%;background:var(--c);align-self:center}.kv p{grid-column:1/-1;margin:0;font-size:14px;color:var(--soft)}.kv a{color:var(--ink);text-underline-offset:3px;white-space:nowrap}.src{font-size:12.5px;color:var(--soft);margin:8px 0 0}.missing{margin-top:18px;padding:12px 14px;border-radius:12px;border:1.5px dashed var(--o);font-size:15px}.btn{position:relative;display:block;width:100%;margin-top:12px;min-height:54px;border-radius:27px;background:transparent;color:var(--ink);border:1.5px solid var(--ink);font-weight:800;font-size:17px;line-height:51px;font-family:inherit;cursor:pointer;text-align:center}.btn.dark{background:var(--ink);color:var(--bg);margin-top:30px}.btn:focus-within,.btn:focus-visible{outline:3px solid var(--g);outline-offset:2px}.recent button{display:flex;width:100%;gap:12px;align-items:center;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:10px 0;color:var(--ink);font:15px inherit;font-family:inherit;cursor:pointer;min-height:52px}.rd{flex:none;width:36px;height:36px;border-radius:50%;color:#fff;display:grid;place-items:center;font-weight:800;font-size:14px}.wscore{display:flex;gap:14px;align-items:center;padding:14px;border-radius:14px;background:var(--card);margin-bottom:6px}.wscore b{font-weight:800;font-size:34px;line-height:1;color:var(--c)}.wscore span{font-size:14px;color:var(--soft)}.wscore strong{display:block;color:var(--ink);font-weight:800;font-size:16px}.foot{margin-top:40px;font-size:12.5px;color:var(--soft)}.foot summary{cursor:pointer;font-weight:600;min-height:32px}.journey{display:grid;margin:4px 0 8px}.step{position:relative;display:grid;grid-template-columns:20px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0}.step i{width:12px;height:12px;border-radius:50%;background:var(--ink);justify-self:center;position:relative;z-index:1}.step:not(:last-child)::after{content:"";position:absolute;left:9px;top:24px;bottom:-8px;width:2px;background:var(--line)}.step b{font-weight:600;font-size:15px}.step span{font-size:14px;font-weight:600;text-align:right}.step.na i{background:var(--bg);border:2px solid var(--soft)}.step.na span{color:var(--soft);font-weight:400}.cases{margin:0 0 6px;padding:0 0 0 18px;font-size:14px}.cases li{margin:6px 0}.yhead{display:flex;gap:16px;align-items:center;margin:6px 0 10px}.yhead .pimg{flex:none;width:96px;height:96px;border-radius:14px;background:var(--card);overflow:hidden}.yhead .pimg img{width:100%;height:100%;object-fit:cover}.yhead b{display:block;font-weight:800;font-size:22px;line-height:1.15}.yhead>div>span{display:block;color:var(--soft);font-size:15px;margin-top:2px}.yscore{display:flex;align-items:center;gap:8px;margin-top:10px}.yscore i{width:22px;height:22px;border-radius:50%}.yscore strong{font-weight:800;font-size:22px}.yscore em{font-style:normal;color:var(--soft);font-size:16px}.find{display:inline-block;font-size:14px;color:var(--ink);text-underline-offset:3px;margin:0 0 4px}.ylist{border-top:1px solid var(--line)}.yrow{border-bottom:1px solid var(--line)}.yrow summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:44px minmax(0,1fr) auto 14px;gap:10px;align-items:center;min-height:62px;padding:8px 0}.yrow summary::-webkit-details-marker{display:none}.yi{width:34px;height:34px;display:grid;place-items:center}.yi svg{width:28px;height:28px}.ypct{font-weight:800;font-size:17px;text-align:center}.yt b{display:block;font-weight:600;font-size:16px}.yt small{display:block;color:var(--soft);font-size:14px}.yw{font-weight:700;font-size:14px}.yd{width:14px;height:14px;border-radius:50%}.yrow p{margin:0 0 14px 54px;font-size:15px;color:var(--soft)}.yrow p b{color:var(--ink)}.yalts{display:grid;gap:8px}.yalt{display:grid;grid-template-columns:22px minmax(0,1fr);gap:2px 10px;padding:12px 14px;border-radius:14px;background:var(--card)}.yalt i{grid-row:1/4;width:18px;height:18px;border-radius:50%;margin-top:3px}.yalt b{font-weight:700;font-size:16px}.yalt span{font-size:14px}.yalt small{font-size:13px;color:var(--soft)}.fix{margin-top:26px;font-size:15px}.fix summary{cursor:pointer;color:var(--soft);min-height:40px;text-decoration:underline;text-underline-offset:3px}.fix form{display:grid;gap:10px;margin-top:8px}.fix label{display:grid;gap:4px;font-weight:600;font-size:14px}.fix input{font:16px inherit;font-family:inherit;padding:12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);min-height:46px}.fix input:focus-visible{outline:3px solid var(--g);outline-offset:1px}@media(prefers-reduced-motion:reduce){.thumb i{animation:none;top:50%}.rows summary::after{transition:none}}
+.guide{display:flex;gap:14px;align-items:center;margin-top:16px;padding:12px 14px;border-radius:14px;background:var(--card);font-size:14px}.guide svg{flex:none;width:64px;height:80px}.guide b{display:block;font-weight:800;font-size:15px;margin-bottom:2px}.guide p{margin:0;color:var(--soft)}
+.ready{font-size:12.5px;color:var(--soft);text-align:center;margin:8px 0 0}
+.read{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 6px;font-size:14px}.read span{padding:4px 11px;border-radius:13px;background:var(--card)}.read span.no{background:none;border:1.5px dashed var(--o)}.read button{background:none;border:0;padding:4px 2px;color:var(--ink);font:600 14px inherit;font-family:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:32px}
+.why{margin:12px 0 0;padding:14px 16px;border-radius:14px;background:var(--card)}.why h3{margin:0 0 6px;font-size:18px}.why ul{margin:0;padding:0;list-style:none}.why li{position:relative;padding:6px 0 6px 22px;font-size:15px;border-top:1px solid var(--line)}.why li:first-child{border-top:0}.why li::before{content:"";position:absolute;left:2px;top:13px;width:11px;height:11px;border-radius:50%;background:var(--c)}.why li small{display:block;color:var(--soft);font-size:13px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.chip{font:600 13.5px inherit;font-family:inherit;padding:6px 13px;min-height:36px;border-radius:18px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}.chip:focus-visible,.tab:focus-visible{outline:3px solid var(--g);outline-offset:2px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--card);padding:4px;border-radius:24px}.tab{min-height:42px;border:0;border-radius:20px;background:none;color:var(--soft);font:800 15px inherit;font-family:inherit;cursor:pointer}.tab[aria-selected=true]{background:var(--bg);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.14)}
+.xrow{padding:12px 0;border-bottom:1px solid var(--line)}.xh{display:flex;justify-content:space-between;gap:10px;align-items:baseline}.xh b{font-weight:700;font-size:16px}.xh small{color:var(--soft);font-size:13px;font-weight:500;margin-left:6px}.xh strong{font-weight:800;font-size:15px;white-space:nowrap}.bar{height:6px;border-radius:3px;background:var(--line);margin:7px 0 6px;overflow:hidden}.bar i{display:block;height:100%;border-radius:3px}.xrow p{margin:0;font-size:14px;color:var(--soft)}.use{background:none;border:0;padding:0 0 0 4px;color:var(--ink);font:600 14px inherit;font-family:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:30px}
+/* ---------- UI refresh: one dark scan stage, a score ring, calm cards ---------- */
+:root{--exT:light-dark(#127a3f,#5fd690);--gdT:light-dark(#3f7a12,#a6dd72);--oT:light-dark(#a4550a,#ffb366);--rT:light-dark(#b9301f,#ff8a78);--stage:#0f1412;--stage2:#18201c;--mint:#2fd17a;--r1:18px}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+:focus-visible{outline:3px solid var(--g);outline-offset:2px}
+h1{font-size:clamp(32px,9vw,44px);letter-spacing:-1px;margin-top:28px}
+h1::after{content:"";display:block;width:56px;height:6px;border-radius:3px;background:var(--g);margin-top:14px}
+.lead{font-size:17px;margin-bottom:22px}
+.stage{background:var(--stage);color:#eef1ef;border-radius:28px;padding:18px 18px 16px;box-shadow:0 18px 40px rgba(15,20,18,.22)}
+.viewfinder{position:relative;height:224px;border-radius:20px;background:radial-gradient(120% 90% at 50% 0%,#24302a,#121815);overflow:hidden;display:grid;place-items:center}
+.vlabel{width:118px;height:148px;transform:rotate(-4deg);filter:drop-shadow(0 10px 14px rgba(0,0,0,.45))}
+.cn{position:absolute;width:26px;height:26px;border:3px solid var(--mint);border-radius:4px}
+.cn.tl{top:14px;left:14px;border-right:0;border-bottom:0}.cn.tr{top:14px;right:14px;border-left:0;border-bottom:0}.cn.bl{bottom:14px;left:14px;border-right:0;border-top:0}.cn.br{bottom:14px;right:14px;border-left:0;border-top:0}
+.sline{position:absolute;left:12%;right:12%;height:2px;background:var(--mint);box-shadow:0 0 14px 2px rgba(47,209,122,.7);animation:sweep2 2.4s ease-in-out infinite alternate}
+@keyframes sweep2{from{top:16%}to{top:80%}}
+.vcap{padding:12px 6px 0;text-align:center;font-size:13px;color:#b9c4be}
+.vcap b{display:block;color:#fff;font-size:14.5px;font-weight:700}
+.stage .scan{margin-top:14px;background:#157f43;color:#fff;border-radius:20px;min-height:62px;font-size:19px;transition:transform .15s,background .15s}
+.stage .scan:hover{background:#1a9150}.stage .scan:active{transform:scale(.98)}
+.stage .scan:focus-within{outline:3px solid var(--mint);outline-offset:3px}
+.stage .hint{color:#b9c4be;font-size:13.5px}
+.ready{display:flex;align-items:center;justify-content:center;gap:8px;color:#9fb0a7;font-size:12.5px;margin:8px 0 0}
+.ready::before{content:"";width:8px;height:8px;border-radius:50%;background:#f0b35a;animation:pulse 1.2s ease-in-out infinite}
+.ready.ok::before{background:var(--mint);animation:none}
+@keyframes pulse{50%{opacity:.3}}
+.how3{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:18px 0 0;padding:0}
+.how3 li{background:var(--card);border-radius:16px;padding:12px 10px;font-size:13px;line-height:1.3}
+.how3 .n{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--bg);font-weight:800;font-size:13px;margin-bottom:8px}
+.how3 b{display:block;font-size:14.5px}.how3 small{color:var(--soft);font-size:12.5px}
+.how{margin-top:8px}
+.demohead{font-size:17px;margin:34px 0 10px;color:var(--ink)}
+.demo{background:light-dark(#fbf8f1,#1b201e);border:1px solid light-dark(#e3dccb,#2c332f);border-radius:10px;padding:16px 8px 12px;font-size:12px;min-height:112px;transition:transform .15s,box-shadow .15s}
+.demo::before{border:1.5px dashed light-dark(#d6cdb8,#3a423d);inset:5px;border-radius:7px}
+.demo:hover{transform:translateY(-2px) rotate(-.6deg);box-shadow:0 8px 18px rgba(0,0,0,.08)}
+.status{border:1px solid var(--line);background:var(--bg);box-shadow:0 10px 30px rgba(0,0,0,.08);border-radius:var(--r1);padding:14px;position:sticky;top:10px;z-index:5}
+.status.err{border-color:var(--r)}
+.stx{flex:1}
+.psteps{list-style:none;display:flex;gap:6px;margin:8px 0 0;padding:0;font-size:12px;color:var(--soft)}
+.psteps li{display:flex;align-items:center;gap:5px;padding:3px 9px;border-radius:12px;background:var(--card)}
+.psteps li::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--line)}
+.psteps li.now{color:var(--ink);font-weight:600}.psteps li.now::before{background:var(--o);animation:pulse 1s infinite}
+.psteps li.done{color:var(--exT)}.psteps li.done::before{background:var(--g)}
+.status.err .psteps{display:none}
+/* result */
+.rhero{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px 18px;align-items:center;padding:18px;border-radius:24px;background:linear-gradient(160deg,color-mix(in srgb,var(--lc) 16%,var(--bg)),var(--card));border:1px solid color-mix(in srgb,var(--lc) 30%,var(--line));margin:4px 0 12px}
+.ring{position:relative;width:118px;height:118px}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:11;stroke-linecap:round}
+.ring .rt{stroke:color-mix(in srgb,var(--lc) 18%,var(--line))}
+.ring .rv{stroke:var(--lc);transition:stroke-dashoffset 1s cubic-bezier(.2,.8,.2,1)}
+.rn{position:absolute;inset:0;display:grid;place-content:center;text-align:center;line-height:1}
+.rn b{font-size:38px;font-weight:800;letter-spacing:-1px}.rn small{font-size:12px;color:var(--soft);margin-top:3px}
+.rtx h2{margin:0;font-size:22px;line-height:1.15;outline:none}
+.rtx>span{display:block;color:var(--soft);font-size:14.5px;margin-top:3px}
+.rhero .yscore{margin-top:10px}.rhero .yscore strong{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.rhero .yscore em.vpill{display:inline-block;font-style:normal;font-weight:800;font-size:15px;color:var(--lfg);background:var(--lc);padding:4px 12px;border-radius:14px}
+.rthumbs{grid-column:1/-1;display:flex;gap:6px}.rthumbs img{width:44px;height:44px;border-radius:10px;object-fit:cover;border:1px solid var(--line)}
+.parts{grid-column:1/-1;display:grid;gap:7px}
+.pt{display:grid;grid-template-columns:118px minmax(0,1fr) 34px;gap:10px;align-items:center;font-size:13.5px}
+.pt span{color:var(--soft)}.pt b{text-align:right;font-weight:700}
+.pb{height:8px;border-radius:4px;background:color-mix(in srgb,var(--ink) 9%,transparent);overflow:hidden}
+.pb i{display:block;height:100%;width:0;border-radius:4px;transition:width .9s cubic-bezier(.2,.8,.2,1)}.pb i.go{width:var(--w)}
+.yhead{display:none}
+.read span{border:1px solid var(--line);background:var(--bg)}
+.why{border:1px solid var(--line);background:var(--bg);border-radius:var(--r1)}
+.yalt{border:1px solid var(--line);background:var(--bg)}
+h3{font-size:19px;margin-top:30px}
+.actbar{position:sticky;bottom:0;z-index:6;display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:28px calc(-1*max(5vw,18px)) 0;padding:12px max(5vw,18px) calc(12px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line)}
+.abtn{position:relative;display:grid;place-items:center;min-height:52px;border-radius:16px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);font-weight:800;font-size:16px;font-family:inherit;cursor:pointer}
+.abtn.dark{background:var(--ink);color:var(--bg)}
+.abtn input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.abtn:focus-within{outline:3px solid var(--g);outline-offset:2px}
+.tabs{border-radius:16px}.tab{border-radius:12px}
+.explore h2{font-size:22px}
+@media(max-width:360px){.pt{grid-template-columns:96px minmax(0,1fr) 30px}.ring{width:100px;height:100px}.rn b{font-size:32px}}
+@media(prefers-reduced-motion:reduce){.sline,.ready::before,.psteps li.now::before{animation:none}.ring .rv,.pb i,.demo{transition:none}}
+/* ===== Theme "Good style. Better facts." – cream & pink, black display type, lime stickers, hard shadows ===== */
+:root{color-scheme:light;--bg:#fdf8f2;--ink:#18161b;--soft:#5d5660;--line:#e8ded8;--card:#fff;--pink:#e0507c;--pinkT:#bf325f;--pinkL:#fde8ee;--lime:#e3f58c;--violet:#ece9fb;--sh:7px 7px 0 var(--ink);--bd:2.5px solid var(--ink);--disp:"Inter Tight",Inter,system-ui,sans-serif;--ser:"Playfair Display",Georgia,serif}
+body{font-family:"DM Sans",Inter,system-ui,sans-serif;background:radial-gradient(90% 60% at 100% 0%,#fbe3ea 0%,transparent 60%),var(--bg);background-attachment:fixed}
+.wrap{max-width:1220px;padding:22px max(4vw,16px) 56px}
+:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+.top{display:flex;align-items:center;gap:18px;padding:6px 0 16px;border-bottom:3px solid var(--ink);flex-wrap:wrap}
+.logo2{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);margin-right:auto}
+.lmark{display:grid;place-items:center;width:46px;height:46px;border-radius:12px;background:var(--pink);transform:rotate(-8deg);box-shadow:4px 4px 0 var(--ink)}
+.lmark svg{width:26px;height:26px}
+.lword{font:900 clamp(26px,4vw,38px)/1 var(--disp);letter-spacing:-1.5px}.lword i{color:var(--pink);font-style:normal}
+.tagline{font:700 13px var(--disp);letter-spacing:.22em;text-transform:uppercase}
+.sticker{font:800 13px var(--disp);letter-spacing:.14em;text-transform:uppercase;background:var(--lime);border:var(--bd);padding:9px 16px;border-radius:6px;transform:rotate(2deg);box-shadow:4px 4px 0 var(--ink)}
+@media(max-width:640px){.tagline{display:none}.sticker{font-size:11px;padding:7px 10px}}
+.hero2{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start;margin-top:clamp(26px,5vw,56px)}
+@media(max-width:900px){.hero2{grid-template-columns:minmax(0,1fr)}}
+.eyebrow{display:flex;align-items:center;gap:12px;margin:0 0 14px;color:var(--pinkT);font:800 13px var(--disp);letter-spacing:.3em;text-transform:uppercase}
+.eyebrow::before{content:"";width:32px;height:5px;border-radius:3px;background:var(--pink)}
+h1.big{margin:0;line-height:.92;letter-spacing:-.045em}
+h1.big::after{display:none}
+h1.big span{display:block;font:900 clamp(46px,6.4vw,92px)/.95 var(--disp);text-transform:uppercase;white-space:nowrap}
+h1.big em{display:block;white-space:nowrap;font:900 italic clamp(42px,5.7vw,84px)/1 var(--ser);color:var(--pink);text-transform:uppercase;letter-spacing:-.02em;transform:rotate(-2deg);transform-origin:left;margin-top:4px}
+.lead2{font-size:clamp(17px,1.6vw,20px);color:var(--soft);max-width:560px;margin:22px 0 16px}
+.facts{list-style:none;display:flex;flex-wrap:wrap;gap:8px 18px;padding:0;margin:0 0 24px;font-weight:700;font-size:15px}
+.facts li{display:flex;align-items:center;gap:8px}
+.facts li::before{content:"✳";display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--lime);font-size:13px}
+.cta{display:inline-flex;align-items:center;gap:22px;min-height:60px;padding:0 30px;border:0;border-radius:32px;background:var(--ink);color:#fff;font:800 17px var(--disp);letter-spacing:.14em;text-transform:uppercase;cursor:pointer;box-shadow:5px 6px 0 var(--pink);transition:transform .15s,box-shadow .15s}
+.cta:hover{transform:translate(-2px,-2px);box-shadow:7px 8px 0 var(--pink)}.cta span{font-size:22px}
+.poster{position:relative;height:300px;margin-top:34px;border:var(--bd);border-radius:22px;box-shadow:var(--sh);overflow:hidden;background:linear-gradient(135deg,#ef9fb7,#f6c3c3 55%,#f8d6c4)}
+.poster .pk{position:absolute;top:18px;left:22px;z-index:3;font:800 13px var(--disp);letter-spacing:.2em;text-transform:uppercase}
+.poster .wm{position:absolute;top:40px;left:-20px;font:900 92px/1 var(--disp);color:rgba(255,255,255,.22);transform:rotate(-12deg);white-space:nowrap}
+.poster .stk{position:absolute;left:38px;top:150px;z-index:3;background:var(--lime);border:var(--bd);padding:8px 14px;font:800 16px var(--disp);text-transform:uppercase;transform:rotate(-8deg);box-shadow:4px 4px 0 var(--ink)}
+.htag{position:absolute;left:44%;top:30px;width:190px;height:290px;z-index:2;background:#fffaf0;border:var(--bd);border-radius:12px 12px 6px 6px;transform:rotate(-8deg);padding:58px 18px 0;box-shadow:6px 6px 0 rgba(24,22,27,.25)}
+.htag i{position:absolute;top:18px;left:50%;width:18px;height:18px;margin-left:-9px;border-radius:50%;border:3px solid var(--ink);background:#f4b9c6}
+.htag b{display:block;font:900 38px/.92 var(--disp);text-transform:uppercase;letter-spacing:-1px}.htag em{color:var(--pink);font-style:normal}
+.htag small{display:block;margin-top:10px;font-size:12px;color:var(--soft)}
+.htag2{position:absolute;right:-10px;bottom:22px;z-index:3;background:#fff;border:var(--bd);padding:10px 14px;transform:rotate(6deg);font:800 14px var(--disp);text-transform:uppercase}
+.htag2 small{display:block;font:500 11px "DM Sans",sans-serif;text-transform:none;color:var(--soft)}
+@media(max-width:900px){.poster{display:none}}
+.lab{background:#fff;border:var(--bd);border-radius:28px;box-shadow:10px 10px 0 var(--ink);padding:clamp(20px,3vw,40px)}
+.lbadge{display:inline-block;background:var(--lime);padding:8px 14px;border-radius:4px;font:800 13px var(--disp);letter-spacing:.16em;text-transform:uppercase}
+.lh{font:800 clamp(32px,4vw,50px)/1.05 var(--disp);letter-spacing:-.03em;margin:18px 0 10px}
+.lh em{font:900 italic 1.08em/1 var(--ser);color:var(--pink)}
+.lsub{color:var(--soft);margin:0 0 18px;font-size:16px}
+.lrow{display:flex;justify-content:space-between;align-items:baseline;margin:22px 0 12px}.lrow b{font-weight:700;font-size:17px}
+.lcount{font:800 14px var(--disp);letter-spacing:.14em;color:var(--pinkT)}
+.slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.slot{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;min-height:190px;padding:26px 8px 16px;border:2px dashed var(--c1);border-radius:14px;background:var(--c2);cursor:pointer;overflow:hidden;transition:transform .15s}
+.slot:hover{transform:translateY(-2px)}
+.slot.s1{--c1:#e8799b;--c2:#fff3f6;--c3:#d43f6c}.slot.s2{--c1:#9a8ef0;--c2:#f2f0fe;--c3:#6b5ce0}.slot.s3{--c1:#a9c454;--c2:#f6fae6;--c3:#5f7d12}
+.slot input{position:absolute;inset:0;opacity:0;cursor:pointer;z-index:2}
+.slot:focus-within{outline:3px solid var(--pink);outline-offset:3px}
+.sic{display:grid;place-items:center;width:58px;height:58px;border-radius:14px;background:#fff;border:1px solid var(--line);margin-bottom:10px}
+.sic svg{width:30px;height:30px;fill:none;stroke:var(--c3);stroke-width:1.8;stroke-linejoin:round}
+.slot b{font-weight:700;font-size:17px}.slot small{color:var(--soft);font-size:14px;line-height:1.35}
+.slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none}
+.slot.has img{display:block}.slot.has::after{content:"✓ Added";position:absolute;left:8px;bottom:8px;z-index:1;background:var(--ink);color:#fff;font-weight:700;font-size:12px;padding:4px 9px;border-radius:10px}
+@media(max-width:520px){.slots{gap:8px}.slot{min-height:150px;padding:16px 4px 12px}.sic{width:44px;height:44px}.slot small{font-size:12.5px}}
+.scanzone{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;margin-top:22px;padding:30px 18px 24px;border:2.5px dashed #e8799b;border-radius:18px;background:#fff3f6;cursor:pointer;transition:transform .15s,background .15s}
+.scanzone:hover{background:#ffe9ef}
+.scanzone input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.scanzone:focus-within{outline:3px solid var(--pink);outline-offset:3px}
+.scanzone .sic{width:64px;height:64px;--c3:#d43f6c}
+.scanzone b{display:block;margin-top:4px;padding:16px 28px;border-radius:16px;background:var(--ink);color:#fff;font:800 clamp(17px,2vw,21px) var(--disp);letter-spacing:.14em;text-transform:uppercase;box-shadow:0 7px 0 var(--pink)}
+.scanzone small{color:var(--soft);font-size:14.5px;max-width:380px;margin-top:10px}
+.multi{position:relative;display:block;text-align:center;margin:12px 0 0;color:var(--soft);font-size:14px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.multi input{position:absolute;inset:0;opacity:0;cursor:pointer}.multi:focus-within{outline:3px solid var(--pink);outline-offset:2px}
+.reveal{display:flex;align-items:center;justify-content:center;gap:14px;width:100%;min-height:72px;margin-top:20px;border:0;border-radius:16px;background:var(--ink);color:#fff;font:800 clamp(17px,2vw,22px) var(--disp);letter-spacing:.14em;text-transform:uppercase;cursor:pointer;box-shadow:0 8px 0 var(--pink);opacity:.86;transition:transform .15s,box-shadow .15s,opacity .15s}
+.reveal.armed{opacity:1}.reveal span:first-child{color:var(--lime);font-size:26px}
+.reveal:hover{transform:translateY(-2px);box-shadow:0 10px 0 var(--pink)}.reveal:active{transform:translateY(4px);box-shadow:0 4px 0 var(--pink)}
+.lab .ready{color:var(--soft);margin-top:14px}
+.lnote{text-align:center;color:var(--soft);font-size:14px;margin:8px 0 0}
+.lab hr{border:0;border-top:2px solid var(--line);margin:26px 0}
+.bm{font:800 22px var(--disp);margin:0 0 6px}
+.bmi{width:100%;font:16px "DM Sans",sans-serif;min-height:54px;padding:12px 16px;border:var(--bd);border-radius:14px;background:var(--bg);color:var(--ink)}
+.bmi:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.lab .status{position:static;margin-top:16px;border:var(--bd);box-shadow:4px 4px 0 var(--ink);background:var(--pinkL)}
+.lab .status.err{background:#fff0ec}
+.more{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);margin-top:clamp(36px,6vw,72px);padding-top:clamp(24px,4vw,40px);border-top:3px solid var(--ink)}
+@media(max-width:900px){.more{grid-template-columns:minmax(0,1fr)}}
+.more h2,.demohead,.explore h2{font:800 26px var(--disp);letter-spacing:-.02em;margin:10px 0 12px}
+.how summary{text-align:left;color:var(--ink);font-weight:700}.how ol{background:#fff;border:var(--bd);box-shadow:4px 4px 0 var(--ink)}
+.fix input{border:2px solid var(--ink);background:#fff}.fix summary{color:var(--ink)}
+.demo{background:#fffaf0;border:var(--bd);box-shadow:4px 4px 0 var(--ink);border-radius:10px}
+.demo::before{border-color:#d9cdb4}
+.demo:hover{transform:translate(-2px,-2px) rotate(-.6deg);box-shadow:6px 6px 0 var(--pink)}
+.tabs{background:#fff;border:var(--bd);border-radius:16px;padding:5px}.tab{border-radius:10px;color:var(--ink);font-family:var(--disp)}
+.tab[aria-selected=true]{background:var(--ink);color:#fff;box-shadow:none}
+.chip{border:2px solid var(--ink);background:#fff;font-family:"DM Sans",sans-serif;font-weight:700}
+.chip.on{background:var(--pink);border-color:var(--ink);color:#fff}
+.xrow{border-bottom:1.5px solid var(--line)}
+.wscore{background:#fff;border:var(--bd);box-shadow:4px 4px 0 var(--ink)}
+/* result */
+#result{max-width:720px;margin:0 auto}
+.back{color:var(--ink);font-weight:700}
+.rhero{background:#fff;border:var(--bd);box-shadow:var(--sh);border-radius:24px}
+.rhero::before{content:"";grid-column:1/-1;height:8px;margin:-18px -18px 4px;border-radius:21px 21px 0 0;background:var(--lc)}
+.rtx h2{font:900 clamp(24px,3vw,32px)/1.05 var(--disp);letter-spacing:-.02em}
+.rn b{font-family:var(--disp);font-weight:900}
+.rhero .yscore em.vpill{border:2px solid var(--ink);border-radius:6px;font-family:var(--disp);text-transform:uppercase;letter-spacing:.08em;transform:rotate(-2deg)}
+.read span{border:2px solid var(--ink);background:#fff;font-weight:600}.read span.no{border:2px dashed var(--pink);background:var(--pinkL)}
+.why{background:#fff;border:var(--bd);box-shadow:5px 5px 0 var(--ink);border-radius:18px}
+.why h3{font:900 22px var(--disp);text-transform:uppercase;letter-spacing:.02em}
+#result h3{font:800 24px var(--disp);letter-spacing:-.02em}
+.missing{border:2px dashed var(--pink);background:var(--pinkL)}
+.yalt{background:#fff;border:var(--bd);box-shadow:4px 4px 0 var(--ink)}
+.ylist,.rows{border-top:2px solid var(--ink)}
+.actbar{background:rgba(253,248,242,.92);border-top:3px solid var(--ink);margin:28px calc(-1*max(4vw,16px)) 0;padding-inline:max(4vw,16px)}
+.abtn{border:var(--bd);border-radius:14px;font-family:var(--disp);text-transform:uppercase;letter-spacing:.08em;box-shadow:4px 4px 0 var(--ink)}
+.abtn.dark{background:var(--ink);color:#fff;box-shadow:4px 4px 0 var(--pink)}
+.foot{max-width:720px}
+#result .actbar{margin-inline:0;padding-inline:0;border-top:0;background:linear-gradient(transparent,rgba(253,248,242,.95) 30%)}
+@media(prefers-reduced-motion:reduce){.cta,.reveal,.slot,.demo{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<a class="logo2" href="#home" aria-label="Tagged home"><span class="lmark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="lword">Tagged<i>.</i></span></a>
+<span class="tagline">The Yuka for clothes</span>
+<span class="sticker">✳ The fashion check</span>
+</header>
+<section class="home" id="home">
+<div class="hero2">
+<div class="hleft">
+<p class="eyebrow">Not just a pretty label</p>
+<h1 class="big"><span>Good style.</span><em>Better facts.</em></h1>
+<p class="lead2">Your clothes have a story. Let’s look past the logo and see what the label really says – materials, who made it, and what to buy instead.</p>
+<ul class="facts"><li>1 photo is enough</li><li id="brandCount">40 brands</li><li>Zero guesswork about missing data</li></ul>
+<button type="button" class="cta" id="ctaScan">Scan your label <span aria-hidden="true">↘</span></button>
+<div class="poster" aria-hidden="true">
+<span class="pk">Issue 001 / Your wardrobe unfiltered</span>
+<span class="wm">TAGGED TAGGED</span>
+<span class="stk">Style: 100%</span>
+<div class="htag"><i></i><b>The real deal<em>*</em></b><small>*if the label says so</small></div>
+<div class="htag2"><b>Transparency: ?</b><small>Made in · % · brand</small></div>
+</div>
+</div>
+<div class="lab" id="lab">
+<span class="lbadge">01 — The label lab</span>
+<h2 class="lh">Give us the <em>receipts.</em></h2>
+<p class="lsub">Snap the real clothing label. We pull out what’s readable – no tedious forms.</p>
+<label class="scanzone"><input type="file" id="photo" accept="image/*" multiple aria-describedby="szhint"><span class="sic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span><b>✦ Scan your label</b><small id="szhint">Take a photo or upload one – the sewn-in label with the % and “Made in”. You can add up to 4 photos at once.</small></label>
+<p class="ready" id="ready">Getting the scanner ready…</p>
+
+<p class="lnote">The score is a prototype estimate, not a verified sustainability certification.</p>
+<hr>
+<h3 class="bm">Brand missing? We’ve got you.</h3>
+<p class="lsub">Type a brand if it isn’t visible in the photos.</p>
+<input class="bmi" id="brandMiss" list="brandList" placeholder="e.g. Zara, H&amp;M, Patagonia…" autocomplete="off" aria-label="Brand, if it is not on the photos"><datalist id="brandList"></datalist>
+</div>
+</div>
+<div class="more">
+<div class="mcol">
+<details class="how"><summary><u>What should I scan?</u></summary>
+<ol>
+<li><b>The sewn-in label</b> – turn the garment inside out; it's in the side seam or at the neck.</li>
+<li><b>Both sides</b> – one has the %, the other "Made in". Pick both photos at once, or add the second one after.</li>
+<li><b>The hang tag</b> on new clothes – product name, reference number, sometimes the factory.</li>
+<li><b>The garment itself</b> (optional) – so Tagged knows what it is.</li>
+<li>Flat label, good light, text sharp. Any language works.</li>
+</ol>
+</details>
+<div class="status" id="status" role="status" aria-live="polite"><div class="thumb"><img id="thumbImg" alt=""><i></i></div><div class="stx"><div id="statusTxt">Reading the label…</div><ol class="psteps" aria-hidden="true"><li data-s="1">Photo</li><li data-s="2">Reading</li><li data-s="3">Score</li></ol></div></div>
+<details class="fix" id="manual"><summary>Can't scan? Type what the label says</summary><form id="manf"><label>Brand<input name="brand" placeholder="e.g. Zara" autocomplete="off"></label><label>Made of<input name="comp" placeholder="e.g. 60% cotton, 40% polyester" autocomplete="off"></label><label>Made in<input name="country" placeholder="e.g. Bangladesh" autocomplete="off"></label><button class="btn">See the score</button></form></details>
+</div>
+<div class="mcol">
+<h2 class="demohead" id="demoh">No label at hand? Try a demo</h2>
+<div class="demos" id="demos"></div>
+<div class="recent" id="recent" hidden><h2>Your wardrobe</h2><div id="wardrobe"></div><div id="recentList"></div></div>
+<div class="explore" id="explore"><h2>Explore</h2>
+<div class="tabs" role="tablist"><button type="button" class="tab" role="tab" aria-selected="true" data-tab="f">Fabrics</button><button type="button" class="tab" role="tab" aria-selected="false" data-tab="b">Brands</button></div>
+<div id="xf"><div class="chips" id="fchips" role="group" aria-label="Filter fabrics"></div><div id="flist"></div><p class="src">Rating = impact on the planet, 0–100 (higher is better).</p></div>
+<div id="xb" hidden><div class="chips" id="bchips" role="group" aria-label="Filter brands by type"></div><div class="chips" id="pchips" role="group" aria-label="Filter brands by price"></div><div id="blist"></div><p class="src">Brand scores are demo data – partly estimates in this prototype.</p></div>
+</div>
+</div>
+</div>
+</section>
+<section id="result" hidden aria-live="polite"></section>
+<section>
+<details class="foot"><summary>How Tagged scores</summary>
+<p>0–100 from four parts: Materials 30% (impact on the planet), Workers 30% (risk of forced or child labour, pay, union rights and safety in the country where it was made), Brand 20% (scandals, openness and safety promises), Skin &amp; durability 20%. Excellent 75+, Good 50–74, Poor 25–49, Bad under 25.</p>
+<p>Country data: US Department of Labor List of Goods Produced by Child Labor or Forced Labor (2024), ITUC Global Rights Index (2025–2026), minimum-wage data and news reports. It is the risk for clothes from that country, not proof about one item. Brand cases come from courts, governments, NGOs and news; brand scores are partly estimates in this prototype; safety-deal status comes from the International Accord and Clean Clothes Campaign.</p>
+<p>Label photos are read by Claude (AI). If AI reading is not available, text recognition in your browser is used instead.</p>
+<p>Tagged · V1 prototype · ESCP Berlin · Isabella Garelli, Elettra Gradassi, Ludovica Vittoria, Emma Mangiarotti</p>
+</details>
+</section>
+</div>
+<script>
+{
+const $=id=>document.getElementById(id);
+const norm=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LEVELS=[{min:75,c:'var(--ex)',w:'Excellent',s:'Excellent'},{min:50,c:'var(--gd)',w:'Good',s:'Good'},{min:25,c:'var(--o)',w:'Poor',s:'Poor'},{min:0,c:'var(--r)',w:'Bad',s:'Bad'}];
+const lvl=n=>LEVELS.find(l=>n>=l.min);
+function sc(n){return n>=75?'var(--ex)':n>=50?'var(--gd)':n>=25?'var(--o)':'var(--r)'}
+function tc(n){return n>=75?'var(--exT)':n>=50?'var(--gdT)':n>=25?'var(--oT)':'var(--rT)'}
+const RC=['var(--g)','var(--o)','var(--r)'];
+const F={
+ocotton:{n:'Organic cotton',s:95,d:70,e:75,k:'nat',syn:['organic cotton','cotone biologico','cotone organico','coton biologique','coton bio','algodon organico','bio baumwolle','biobaumwolle']},
+cotton:{n:'Cotton',s:90,d:65,e:50,k:'nat',syn:['cotton','cotone','coton','algodon','baumwolle','co']},
+linen:{n:'Linen',s:90,d:85,e:85,k:'nat',syn:['linen','lino','lin','leinen','li']},
+hemp:{n:'Hemp',s:88,d:90,e:85,k:'nat',syn:['hemp','canapa','chanvre','canamo','hanf']},
+merino:{n:'Merino wool',s:85,d:75,e:55,k:'nat',syn:['merino wool','lana merino','laine merinos','merino']},
+cashmere:{n:'Cashmere',s:85,d:45,e:35,k:'nat',syn:['cashmere','cachemire','kaschmir','cachemira']},
+wool:{n:'Wool',s:68,d:80,e:50,k:'nat',syn:['virgin wool','lana vergine','laine vierge','wool','lana','laine','wolle','wo']},
+silk:{n:'Silk',s:90,d:50,e:55,k:'nat',syn:['silk','seta','soie','seda','seide','se']},
+lyocell:{n:'Lyocell / Tencel',s:90,d:65,e:80,k:'cell',syn:['lyocell','tencel','cly','ly']},
+modal:{n:'Modal',s:88,d:55,e:65,k:'cell',syn:['modal','md','cmd']},
+viscose:{n:'Viscose',s:75,d:30,e:40,k:'cell',syn:['viscose','viscosa','rayon','cv','vi']},
+rpoly:{n:'Recycled polyester',s:35,d:70,e:45,k:'syn',syn:['recycled polyester','poliestere riciclato','polyester recycle','poliester reciclado','recyceltes polyester']},
+poly:{n:'Polyester',s:35,d:70,e:20,k:'syn',syn:['polyester','poliestere','poliester','pes','pl']},
+nylon:{n:'Nylon / Polyamide',s:40,d:80,e:25,k:'syn',syn:['polyamide','poliammide','polyamid','poliamida','nylon','pa']},
+acrylic:{n:'Acrylic',s:35,d:30,e:15,k:'syn',syn:['polyacrylic','acrylic','acrilico','acrylique','acryl','pan']},
+pu:{n:'Polyurethane (PU)',s:30,d:25,e:15,k:'syn',syn:['polyurethane','poliuretano','polyurethan','pu']},
+leather:{n:'Leather',s:70,d:90,e:30,k:'nat',syn:['genuine leather','leather','vera pelle','pelle','cuir','cuero','leder']},
+elastane:{n:'Elastane',s:55,d:40,e:25,k:'syn',syn:['elastane','elastan','elastam','elasthanne','spandex','lycra','elastomero','ea','el']}
+};
+const SYN=[];for(const k in F)for(const s of F[k].syn)SYN.push([s,k]);SYN.sort((a,b)=>b[0].length-a[0].length);
+// tolerant matching for scanning errors and typos ("polyster", "c0tton")
+function lev(a,b){if(Math.abs(a.length-b.length)>2)return 9;let p=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){const q=[i];for(let j=1;j<=b.length;j++)q[j]=Math.min(p[j]+1,q[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=q}return p[b.length]}
+function fibre(words,minLen=0){for(const [s,k] of SYN){if(s.length<minLen)continue;if(new RegExp('\\b'+s+'\\b').test(words))return k}
+const w=words.trim().split(/\s+/).filter(x=>x.length>=4),g=w.concat(w.slice(1).map((x,i)=>w[i]+' '+x));let best=null;
+for(const x of g)for(const [s,k] of SYN){if(s.length<5)continue;const d=lev(x,s),lim=s.length>=8?2:1;if(d<=lim&&(!best||d<best.d))best={k,d}}return best?best.k:null}
+function parseComp(txt){const out={};for(let seg of norm(txt).replace(/[()]/g,' ').split(/[,;\n+\/]|\s-\s|\s(?=\d)/)){const m=seg.match(/(\d+(?:[.,]\d+)?)\s*%?/);if(!m)continue;const pct=parseFloat(m[1].replace(',','.'));const rest=(' '+seg.replace(m[0],' ')+' ').replace(/[^a-z\s]/g,' ');const k=fibre(rest);if(k)out[k]=(out[k]||0)+pct}return out}
+const DOL='On the US Department of Labor list (2024)';
+const C={
+bangladesh:{n:'Bangladesh',s:28,acc:1,hubs:'Dhaka, Gazipur, Narayanganj, Chattogram',who:'About 4 million garment workers, most of them women.',ituc:[2,'5 of 5 – "no guarantee of rights" (2026). New laws in 2025 made it easier to form unions.'],fl:[2,DOL+' for clothes made with forced labour.'],cl:[2,DOL+' for clothes made with child labour.'],wage:[2,'Minimum wage about $113 a month (2025) – far less than people need to live.'],safe:[2,'In 2013 the Rana Plaza factory building collapsed and killed more than 1,100 workers. The safety deal made after it now covers about 1,700 factories.']},
+china:{n:'China',s:25,hubs:'Guangdong, Zhejiang, Jiangsu, Fujian; cotton mostly from Xinjiang',who:'The world\'s biggest clothes exporter.',ituc:[2,'5 of 5 – "no guarantee of rights" (2026). Free unions are not allowed.'],fl:[2,DOL+': clothes and cotton linked to forced labour of Uyghurs in Xinjiang.'],cl:[2,DOL+': cotton from China is listed for child labour.'],wage:[1,'Pay is higher than in South Asia, but very long overtime is common.'],safe:[1,'Without free unions, workers can\'t easily report abuse.']},
+india:{n:'India',s:28,hubs:'Tiruppur (knitwear), Bengaluru, Delhi area',who:'Millions of workers, many working from home or in small workshops.',ituc:[2,'5 of 5 – "no guarantee of rights" (2026).'],fl:[2,DOL+': forced labour in clothes and cotton, including young women in spinning mills.'],cl:[2,DOL+': child labour in clothes, cotton and embroidery.'],wage:[2,'Some of the lowest clothing wages in Asia.'],safe:[1,'Many workers have no contract.']},
+pakistan:{n:'Pakistan',s:30,acc:1,hubs:'Karachi, Lahore, Faisalabad',who:'A big maker of jeans and cotton basics.',ituc:[2,'5 of 5 – "no guarantee of rights" (2026).'],fl:[1,'Forced (debt) labour is reported in parts of the economy, including cotton farming.'],cl:[2,DOL+': about 166,000 children work making clothes.'],wage:[2,'Minimum wage about PKR 37,000 (≈$130) a month, often not paid in full.'],safe:[2,'Deadly factory fires have happened, for example in Karachi in 2012. A safety deal started in 2023.']},
+myanmar:{n:'Myanmar',s:15,hubs:'Yangon',who:'Hundreds of thousands of workers, mostly women.',ituc:[2,'One of the 10 worst countries for workers (2025).'],fl:[2,DOL+': adults, mostly women, are forced to work in clothes factories.'],cl:[2,DOL+' for clothes made with child labour.'],wage:[2,'Very low pay; strikes against pay cuts since the 2021 military takeover.'],safe:[2,'Union leaders have been arrested since 2021.']},
+vietnam:{n:'Vietnam',s:33,hubs:'Ho Chi Minh City and Hanoi areas',who:'One of the top 3 clothes exporters.',fl:[2,DOL+' for clothes made with forced labour; cotton clothes made with Chinese cotton were added in 2024.'],cl:[2,DOL+' for clothes made with child labour.'],wage:[1,'Wages go up every year, but long overtime is common.'],safe:[1,'Only state-controlled unions.']},
+cambodia:{n:'Cambodia',s:40,hubs:'Phnom Penh area',who:'Nearly 1 million clothing, shoe and bag workers.',ituc:[2,'5 of 5 – "no guarantee of rights" (2026).'],fl:[0,'Not on the list for clothes.'],cl:[1,'Child labour is reported in the wider economy, less in big factories.'],wage:[2,'Clothing minimum wage $210 a month (2026) – unions say it\'s not enough to live on.'],safe:[1,'Workers fainting from heat and long hours has been reported.']},
+thailand:{n:'Thailand',s:38,hubs:'Bangkok area, Mae Sot (border)',who:'Many migrant workers from Myanmar.',ituc:[2,'5 of 5 – "no guarantee of rights" (2026).'],fl:[2,DOL+': forced labour in clothes, often migrant workers.'],cl:[2,DOL+': child labour in clothes.'],wage:[1,'Migrants often earn less than the minimum wage.'],safe:[1,'Hiring fees can trap workers in debt.']},
+turkey:{n:'Turkey',s:45,hubs:'Istanbul, Izmir, Bursa, Denizli',who:'Europe\'s closest big clothes supplier; many workers have no contract.',ituc:[2,'One of the 10 worst countries for workers (2025) – people fired for joining unions.'],fl:[1,'Abuse of refugee workers reported in small workshops.'],cl:[2,DOL+': child labour in clothes, including Syrian refugee children in small workshops.'],wage:[1,'Many workers are not registered and have no social security.'],safe:[1,'Big factories are checked; small workshops much less.']},
+indonesia:{n:'Indonesia',s:48,hubs:'West, Central and East Java',who:'A big maker of sportswear and basics.',fl:[0,'Not on the list for clothes.'],cl:[1,'Child labour reported in the wider economy.'],wage:[1,'Minimum wage changes a lot by region.'],safe:[1,'Short-term contracts are common.']},
+'sri lanka':{n:'Sri Lanka',s:55,hubs:'Western Province',who:'Known for underwear and sportswear.',fl:[0,'Not on the list for clothes.'],cl:[0,'No big reports in export factories.'],wage:[1,'Low pay, hit hard by the 2022 economic crisis.'],safe:[0,'Export factories are mostly well checked.']},
+morocco:{n:'Morocco',s:52,hubs:'Tangier, Casablanca',who:'A fast-fashion supplier close to Spain.',fl:[0,'Not on the list for clothes.'],cl:[1,'Some child labour in small unofficial workshops.'],wage:[1,'Unofficial workshops often pay less than the legal minimum.'],safe:[2,'In 2021, 28 workers died when an illegal basement workshop in Tangier flooded.']},
+tunisia:{n:'Tunisia',s:50,hubs:'Monastir, Sousse, Tunis',who:'Makes clothes for European brands.',ituc:[2,'One of the 10 worst countries for workers (2025).'],fl:[0,'Not on the list for clothes.'],cl:[0,'No big reports in export factories.'],wage:[1,'Low pay compared with Europe.'],safe:[0,'Mostly official factories.']},
+egypt:{n:'Egypt',s:45,hubs:'Cairo, Alexandria, Mahalla (cotton)',who:'Known for cotton and denim.',ituc:[2,'One of the 10 worst countries for workers (2025).'],fl:[0,'Not on the list for clothes.'],cl:[1,'Child labour reported in cotton farming.'],wage:[1,'Low pay; free unions are limited.'],safe:[1,'Few independent checks.']},
+brazil:{n:'Brazil',s:48,hubs:'São Paulo',who:'Many migrant workers in small workshops.',fl:[2,DOL+': forced labour in clothes, often migrants in São Paulo workshops.'],cl:[1,'Some child labour reported.'],wage:[1,'Unofficial workshops pay far below the minimum wage.'],safe:[1,'Inspectors often find unsafe workshops.']},
+argentina:{n:'Argentina',s:45,hubs:'Buenos Aires',who:'Small unofficial workshops, often with Bolivian migrants.',fl:[2,DOL+': forced labour in unofficial clothing workshops.'],cl:[2,DOL+': children forced to sew in Buenos Aires workshops.'],wage:[1,'Very low pay per piece.'],safe:[1,'Workshop fires have killed workers.']},
+malaysia:{n:'Malaysia',s:40,who:'Many migrant workers in factories.',fl:[2,DOL+': forced labour in clothes, often migrant workers.'],cl:[0,'Not on the list for clothes.'],wage:[1,'Migrant workers can be trapped by hiring fees and debt.'],safe:[1,'Migrant workers have fewer protections.']},
+mauritius:{n:'Mauritius',s:45,who:'Clothing factories with many migrant workers.',fl:[2,DOL+': forced labour in clothes, often migrant workers.'],cl:[0,'Not on the list for clothes.'],wage:[1,'Migrant workers can owe hiring fees.'],safe:[1,'Migrant workers have fewer protections.']},
+mexico:{n:'Mexico',s:48,who:'Factories close to the US market.',fl:[0,'Not on the list for clothes.'],cl:[2,DOL+': child labour in clothes.'],wage:[1,'Low pay in many clothing factories.'],safe:[1,'Independent unions are still growing after the 2019 labour reform.']},
+ethiopia:{n:'Ethiopia',s:40,hubs:'Hawassa Industrial Park',who:'A newer low-cost clothing hub.',fl:[0,'Not on the list for clothes.'],cl:[1,'Child labour is common in the wider economy.'],wage:[2,'Some of the lowest clothing wages in the world.'],safe:[1,'Young workers report pressure and long hours.']}
+};
+const EU={s:85,who:'Smaller, mostly official factories.',fl:[0,'No big reports in clothes making.'],cl:[0,'No big reports in clothes making.'],wage:[0,'Legal minimum wages and labour checks.'],safe:[0,'Strong labour laws – but some small workshops still exploit workers, even in Europe.']};
+const NEAR={s:70,who:'Low-cost factories close to the EU.',fl:[0,'No big reports in clothes making.'],cl:[0,'No big reports in clothes making.'],wage:[1,'Clothing workers here are among the lowest paid in Europe.'],safe:[0,'EU or near-EU labour laws.']};
+const HUB={italy:'Prato, Biella, Veneto, Marche',portugal:'North: Porto, Braga, Guimarães',spain:'Galicia, Catalonia, Valencia',romania:'Bihor, Timiș, Bacău',bulgaria:'Plovdiv, Sofia'};
+const EUC=['italy','portugal','spain','france','germany','netherlands','belgium','austria','denmark','sweden','finland','ireland','united kingdom','uk','great britain','england','usa','united states','canada','japan','switzerland','norway','australia'];
+const NEARC=['romania','bulgaria','poland','lithuania','czech republic','czechia','slovakia','hungary','greece','croatia','north macedonia','serbia','albania','moldova','ukraine','georgia','peru','madagascar','jordan','philippines'];
+const ALIAS={'viet nam':'vietnam','prc':'china','burma':'myanmar','turkiye':'turkey','turchia':'turkey','turquie':'turkey','turkei':'turkey','cina':'china','chine':'china','inde':'india','indien':'india','birmania':'myanmar','cambogia':'cambodia','cambodge':'cambodia','kambodscha':'cambodia','marocco':'morocco','maroc':'morocco','marokko':'morocco','tunisie':'tunisia','tunesien':'tunisia','brasile':'brazil','bresil':'brazil','brasilien':'brazil','italia':'italy','italie':'italy','italien':'italy','portogallo':'portugal','spagna':'spain','espana':'spain','espagne':'spain','spanien':'spain','francia':'france','frankreich':'france','germania':'germany','allemagne':'germany','deutschland':'germany','roumanie':'romania','rumanien':'romania','bulgarie':'bulgaria','bulgarien':'bulgaria','polonia':'poland','pologne':'poland','polen':'poland','grecia':'greece','etiopia':'ethiopia','ethiopie':'ethiopia','indonesie':'indonesia','indonesien':'indonesia','tailandia':'thailand','thailande':'thailand','banglades':'bangladesh','argentine':'argentina','argentinien':'argentina','messico':'mexico','mexique':'mexico','mexiko':'mexico','egitto':'egypt','egypte':'egypt','agypten':'egypt','malesia':'malaysia','malaisie':'malaysia','maurice':'mauritius'};
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+function country(name){let n=norm(name).replace(/^(made in|hecho en|fabrique en|fabbricato in|prodotto in|hergestellt in)\s+/,'').trim();if(!n)return null;n=ALIAS[n]||n;
+for(const k in C)if(n.includes(k))return{key:k,...C[k]};
+const e=EUC.find(c=>n===c||n.includes(c));if(e)return{key:e,n:cap(e),hubs:HUB[e],...EU};
+const m=NEARC.find(c=>n===c||n.includes(c));if(m)return{key:m,n:cap(m),hubs:HUB[m],...NEAR};
+return{n:name,s:null}}
+const B=[
+{k:['shein'],n:'SHEIN',s:12,acc:false,t:'Ultra-fast fashion: thousands of new styles every day from thousands of small suppliers in China.',cases:[['2024','Shein\'s own report found 2 cases of child labour at its suppliers in 2023 and 2 more in 2024 (one girl aged 11, one teenager aged 15).'],['2023','The US Congress looked into Shein over the risk of forced labour of Uyghurs, and said it avoids customs checks by sending small parcels.'],['2021–24','The Swiss group Public Eye reported very long working hours in workshops making clothes for Shein in Guangzhou.']]},
+{k:['temu'],n:'Temu',s:10,acc:null,t:'Online marketplace with tens of thousands of sellers and almost no information on how things are made.',cases:[['2023','The US Congress said there is an "extremely high risk" that Temu sells goods made with forced labour, and that it had no system to stop them.']]},
+{k:['zara','inditex','bershka','pull&bear','pull and bear','stradivarius','massimo dutti','oysho','lefties'],n:'Inditex (Zara)',s:45,acc:true,t:'Has rules for its factories and signed the factory safety deal, but very fast fashion and low prices are still the main problem.',cases:[['2011','Inspectors in Brazil found 15 migrants from Bolivia and Peru sewing Zara clothes in "slave-like" conditions in São Paulo workshops. Zara Brazil was fined.'],['2015','Zara Brazil was fined again for not keeping the promises it made to the Brazilian government.']]},
+{k:['h&m','h & m','hm','cos','& other stories','weekday','monki','arket'],n:'H&M Group',s:52,acc:true,t:'Shows the factory, its address and number of workers for every item. Its list of suppliers is public since 2013.',cases:[['2015–16','H&M admitted it found a case of child labour (a Syrian refugee child) at a factory in Turkey, and stopped working with that factory.']]},
+{k:['primark'],n:'Primark',s:35,acc:true,t:'Publishes a map of its suppliers, but very low prices put pressure on factories and pay.',cases:[['2013','Primark was the main buyer at a factory in Rana Plaza (Bangladesh), the building collapse that killed 1,134 workers. It paid the most money to the victims.']]},
+{k:['mango'],n:'Mango',s:45,acc:true,t:'Signed the factory safety deal; shares some information on suppliers.',cases:[['2013','Mango clothes were linked to the Rana Plaza factories in Bangladesh; it later paid into the victims\' fund.']]},
+{k:['benetton','united colors of benetton','sisley'],n:'Benetton',s:55,acc:null,t:'Scored 73% in the 2023 Fashion Transparency Index – one of the most open big brands.',cases:[['2013','Benetton labels were found in the Rana Plaza ruins. It first said it had no link, then in 2015 paid $1.1 million to the victims\' fund.']]},
+{k:['uniqlo','fast retailing','gu'],n:'Fast Retailing (Uniqlo)',s:45,acc:true,t:'Publishes its main factories; signed the factory safety deal.',cases:[['2021','US customs blocked Uniqlo shirts because Uniqlo could not prove the cotton was not from forced labour in Xinjiang.']]},
+{k:['nike'],n:'Nike',s:48,acc:false,t:'Big factory-check programme and public supplier list, but has not signed the factory safety deal.',cases:[['1990s','People around the world boycotted Nike over bad factory conditions and child labour at its suppliers, which Nike later admitted.'],['2023','The US Congress asked Nike if it follows the US ban on goods made by forced labour of Uyghurs.']]},
+{k:['adidas','reebok'],n:'Adidas',s:55,acc:true,t:'Publishes suppliers and factory checks; signed the factory safety deal.',cases:[['2023','The US Congress asked Adidas if it follows the US ban on goods made by forced labour of Uyghurs.']]},
+{k:["levi's",'levis','levi strauss','dockers'],n:"Levi's",s:58,acc:false,t:'Good worker programmes and a public supplier list, but has refused to sign the factory safety deal.',cases:[['2019','A report found sexual harassment of women in factories in Lesotho making jeans for Levi\'s and other brands. Levi\'s signed an agreement to fix it.']]},
+{k:['gap','old navy','banana republic','athleta'],n:'Gap Inc.',s:45,acc:false,t:'Publishes a factory list, but has not signed the factory safety deal.',cases:[['2007','A British newspaper found children working in a Delhi workshop on Gap Kids clothes. Gap took the clothes off sale.']]},
+{k:['boohoo','prettylittlething','pretty little thing','nasty gal','karen millen','coast','oasis','debenhams'],n:'Boohoo Group',s:20,acc:true,t:'Ultra-fast fashion, partly made in Leicester (UK).',cases:[['2020','A newspaper reported that workers in Leicester making Boohoo clothes were paid as little as £3.50 an hour. An independent review said the reports were "substantially true".']]},
+{k:['asos'],n:'ASOS',s:45,acc:true,t:'Online shop; publishes a supplier list.',cases:[['2016','A BBC investigation found Syrian refugee children in Turkish factories making clothes for ASOS.']]},
+{k:['marks & spencer','marks and spencer','m&s'],n:'Marks & Spencer',s:60,acc:true,t:'Online map of its suppliers; signed the factory safety deal.',cases:[['2016','A BBC investigation found Syrian refugee children working at a Turkish factory making M&S clothes.']]},
+{k:['next'],n:'Next',s:55,acc:null,t:'Surprise factory checks in Turkey since 2016.',cases:[['2015–16','Next admitted finding child labour at two factories in Turkey.']]},
+{k:['c&a','c & a'],n:'C&A',s:55,acc:true,t:'Publishes supplier lists; signed the factory safety deal.',cases:[]},
+{k:['calvin klein','tommy hilfiger','pvh'],n:'PVH (Calvin Klein, Tommy Hilfiger)',s:55,acc:true,t:'Publishes supplier lists; signed the factory safety deal.',cases:[]},
+{k:['bestseller','vero moda','jack & jones','jack and jones','only','vila','selected'],n:'Bestseller',s:50,acc:true,t:'Signed the factory safety deal.',cases:[]},
+{k:['lidl','esmara','livergy','crivit','aldi'],n:'Lidl / Aldi',s:45,acc:true,t:'Cheap clothes; signed the factory safety deals.',cases:[]},
+{k:['hugo boss','boss'],n:'Hugo Boss',s:55,acc:true,t:'Signed the factory safety deal.',cases:[]},
+{k:['decathlon','quechua','kalenji','domyos'],n:'Decathlon',s:45,acc:false,t:'Has not signed the factory safety deal.',cases:[]},
+{k:['the north face','timberland','vans','vf'],n:'VF Corp (The North Face)',s:50,acc:false,t:'Has not signed the factory safety deal.',cases:[]},
+{k:['lee','wrangler','kontoor'],n:'Kontoor (Lee, Wrangler)',s:50,acc:false,t:'Has not signed the factory safety deal.',cases:[['2019','Named together with Levi\'s in the report on harassment in jeans factories in Lesotho.']]},
+{k:['ovs'],n:'OVS',s:70,acc:null,t:'Scored above 80% in the 2023 Fashion Transparency Index – one of the two most open big brands.',cases:[]},
+{k:['gucci','kering','saint laurent','balenciaga','bottega'],n:'Kering (Gucci)',s:65,acc:false,t:'Gucci scored above 80% in the 2023 Fashion Transparency Index, but Kering has not signed the factory safety deal.',cases:[]},
+{k:['valentino'],n:'Valentino',s:45,acc:null,t:'Italian luxury.',cases:[['2024–25','A Milan court put Valentino Bags Lab under court control after finding workers were exploited in workshops it used in Italy.']]},
+{k:['dior'],n:'Dior',s:45,acc:null,t:'LVMH luxury brand.',cases:[['2024','A Milan court put Dior\'s Italian bag-making company under court control because workers were exploited in workshops it used. In 2025 Italy\'s competition authority made it pay €2 million to help victims of exploitation.']]},
+{k:['armani','emporio armani','giorgio armani','ea7','armani exchange'],n:'Armani',s:45,acc:null,t:'Italian luxury.',cases:[['2024','A Milan court put Giorgio Armani Operations under court control because workers were exploited in workshops it used in Italy.']]},
+{k:['loro piana'],n:'Loro Piana',s:45,acc:null,t:'LVMH cashmere brand.',cases:[['2025','A Milan court put Loro Piana under court control for a year: it did not check suppliers that used workshops exploiting Chinese migrant workers.']]},
+{k:['alviero martini'],n:'Alviero Martini',s:40,acc:null,t:'Italian bags and clothes.',cases:[['2024','Put under court control by a Milan court because workers were exploited in its supply chain.']]},
+{k:["tod's",'tods','hogan'],n:"Tod's",s:45,acc:null,t:'Italian luxury shoes and leather.',cases:[['2025','Milan prosecutors said Tod\'s and three managers knew workers were exploited in Chinese-run workshops making its products.']]},
+{k:['patrizia pepe'],n:'Patrizia Pepe',s:45,acc:null,t:'Italian brand.',cases:[['','Put under court control by the Florence court because of illegal work in workshops near Prato.']]},
+{k:['dixie'],n:'Dixie',s:45,acc:null,t:'Italian brand.',cases:[['','Put under court control by the Florence court because of illegal work in its supply chain.']]},
+{k:['piazza italia'],n:'Piazza Italia',s:35,acc:null,t:'Italian low-cost chain.',cases:[['','Put under court control after Prato prosecutors investigated worker exploitation.']]},
+{k:['calzedonia','intimissimi','tezenis','falconeri'],n:'Calzedonia Group',s:50,acc:null,t:'Owns many of its factories; shares little information publicly.',cases:[]},
+{k:['patagonia'],n:'Patagonia',s:85,acc:null,t:'Fair Trade certified sewing, free repairs, shares a lot about its factories.',cases:[['2015','Patagonia itself said migrant workers in some fabric factories in Taiwan had paid illegal hiring fees, and made the factories pay them back.']]},
+{k:['armedangels'],n:'Armedangels',s:85,acc:null,t:'Fair Wear member, organic and certified materials.',cases:[]},
+{k:['people tree'],n:'People Tree',s:88,acc:null,t:'Fair Trade pioneer working with small producers.',cases:[]}
+];
+// brand type and price level, for the Explore filters and the price filter on alternatives
+const BT={'SHEIN':['Fast fashion',1],'Temu':['Fast fashion',1],'Inditex (Zara)':['Fast fashion',2],'H&M Group':['Fast fashion',1],'Primark':['Fast fashion',1],'Mango':['Fast fashion',2],'Benetton':['Mid-range',2],'Fast Retailing (Uniqlo)':['Mid-range',2],'Nike':['Sportswear',2],'Adidas':['Sportswear',2],"Levi's":['Mid-range',2],'Gap Inc.':['Mid-range',2],'Boohoo Group':['Fast fashion',1],'ASOS':['Fast fashion',1],'Marks & Spencer':['Mid-range',2],'Next':['Mid-range',2],'C&A':['Fast fashion',1],'PVH (Calvin Klein, Tommy Hilfiger)':['Mid-range',3],'Bestseller':['Fast fashion',1],'Lidl / Aldi':['Fast fashion',1],'Hugo Boss':['Luxury',3],'Decathlon':['Sportswear',1],'VF Corp (The North Face)':['Outdoor',3],'Kontoor (Lee, Wrangler)':['Mid-range',2],'OVS':['Mid-range',1],'Kering (Gucci)':['Luxury',3],'Valentino':['Luxury',3],'Dior':['Luxury',3],'Armani':['Luxury',3],'Loro Piana':['Luxury',3],'Alviero Martini':['Luxury',3],"Tod's":['Luxury',3],'Patrizia Pepe':['Mid-range',2],'Dixie':['Mid-range',2],'Piazza Italia':['Fast fashion',1],'Calzedonia Group':['Mid-range',1],'Patagonia':['Outdoor',3],'Armedangels':['Sustainable',2],'People Tree':['Sustainable',2]};
+function brand(name){const n=norm(name).trim();if(!n)return null;for(const x of B)for(const b of x.k)if(n===b||new RegExp('(^|[^a-z])'+b.replace(/[.*+?^${}()|[\]\\&]/g,'\\$&')+'([^a-z]|$)').test(n))return{n:name,full:x.n,s:x.s,acc:x.acc,t:x.t,cases:x.cases,disc:x.n==='H&M Group'?'item':''};return{n:name,s:null}}
+const CERT=[[/gots|global organic/i,'GOTS','Checked: organic fibres and fair work rules.',8],[/fair ?trade/i,'Fairtrade','Checked: fair conditions for workers.',8],[/fair ?wear/i,'Fair Wear','The brand is checked by the Fair Wear Foundation.',6],[/oeko/i,'OEKO-TEX','Tested for harmful stuff – good for skin.',0],[/bci|better cotton/i,'Better Cotton','A cotton farming standard; weaker than organic.',2],[/join ?life/i,'Join Life','Inditex\'s own label – own label, not checked by anyone independent.',0],[/conscious/i,'Conscious','H&M\'s own label – own label, not checked by anyone independent.',0],[/grs|recycled claim/i,'Recycled certified','Checked recycled content.',3]];
+const GT={top:'top',under:'underwear',active:'activewear',jeans:'jeans',knit:'knitwear',shirt:'shirt',outer:'jacket'};
+const SKIN={ocotton:[0],cotton:[0],linen:[0],hemp:[0],merino:[0],cashmere:[0],wool:[0],silk:[0],lyocell:[0],modal:[0],viscose:[1],rpoly:[2],poly:[2],nylon:[2],acrylic:[2],pu:[2],leather:[1],elastane:[1]};
+const CARE={ocotton:'Wash at 30°C and dry on a line – it shrinks in the dryer.',cotton:'Wash at 30°C and dry on a line – it shrinks in the dryer.',linen:'Wash at 30–40°C; iron it while it\'s still a bit wet.',hemp:'Wash at 30°C; it gets softer each time.',merino:'Hang it in fresh air instead of washing it often; wool programme, dry it flat.',cashmere:'Hand wash in cold water, dry it flat; use a comb for bobbles.',wool:'Hang it in fresh air; wool programme, dry it flat.',silk:'Hand wash in cold water or dry clean; don\'t twist it.',lyocell:'Wash at 30°C on a gentle programme.',modal:'Wash at 30°C on a gentle programme.',viscose:'Wash cold and gently; never twist it – it tears when wet.',rpoly:'Wash cold in a bag that catches plastic bits; don\'t use the dryer.',poly:'Wash cold in a bag that catches plastic bits (e.g. Guppyfriend); don\'t use the dryer.',nylon:'Wash cold in a bag that catches plastic bits.',acrylic:'Wash cold and inside out to slow down bobbles.',pu:'Just wipe it clean; never put it in the dryer – heat cracks it.',leather:'Use leather cream once a year; keep it away from heat.',elastane:'No hot washes and no dryer – heat kills the stretch.'};
+const FIN=[[/easy ?care|non.?iron|wrinkle|crease/i,'Easy-care / non-iron finish','These chemicals can release formaldehyde, which can bother your skin. Wash it before you wear it.'],[/water.?repell|waterproof|dwr|stain/i,'Water- or stain-repellent','Often made with PFAS ("forever chemicals"). Look for "PFC-free".'],[/anti.?(odou?r|bacter|microb)|silver/i,'Anti-smell finish','Uses chemicals like silver that wash out into rivers.'],[/wash before|lavare prima/i,'"Wash before wearing"','There is extra dye or chemicals on it – wash it first.']];
+function analyse(r){
+const fib=parseComp(r.comp||''),tot=Object.values(fib).reduce((a,b)=>a+b,0);
+const f=tot?Object.entries(fib).map(([k,x])=>[k,x/tot*100]).sort((a,b)=>b[1]-a[1]):[];
+const share=t=>f.filter(([k])=>F[k].k===t).reduce((a,[,x])=>a+x,0);
+const plastic=Math.round(share('syn')),nat=share('nat')+share('cell'),blend=plastic>=20&&nat>=20;
+const certs=[];for(const x of (r.certs||[]))for(const c of CERT)if(c[0].test(x)&&!certs.includes(c))certs.push(c);
+const fins=[];for(const x of (r.finishes||[]))for(const c of FIN)if(c[0].test(x)&&!fins.includes(c))fins.push(c);
+const bonus=Math.min(10,certs.reduce((a,c)=>a+c[3],0));
+let env=null,skin=null;
+if(f.length){env=Math.min(100,Math.round(f.reduce((a,[k,x])=>a+F[k].e*x/100,0))-(blend?5:0)+bonus);
+const el=f.find(([k])=>k==='elastane');let base=f;if(el&&el[1]<=5&&f.length>1){const rest=f.filter(([k])=>k!=='elastane');const s=rest.reduce((a,[,x])=>a+x,0);base=rest.map(([k,x])=>[k,x/s*100])}
+skin=Math.round(base.reduce((a,[k,x])=>a+(F[k].s*.55+F[k].d*.45)*x/100,0))-(blend?4:0)-fins.length*4+(certs.some(c=>c[1]==='OEKO-TEX')?4:0);skin=Math.max(0,Math.min(100,skin))}
+const c=r.country?country(r.country):null,b=r.brand?brand(r.brand):null;
+let work=c&&c.s;if(work!=null&&b&&b.acc===true&&c.acc)work+=5;if(work!=null&&b&&b.acc===false&&c.acc)work-=3;
+const parts=[['Materials',env,.3],['Workers',work,.3],['Brand',b&&b.s,.2],['Skin & durability',skin,.2]].filter(p=>p[1]!=null);
+const w=parts.reduce((a,p)=>a+p[2],0),total=w?Math.round(parts.reduce((a,p)=>a+p[1]*p[2],0)/w):null;
+const missing=[];if(!f.length)missing.push('what it\'s made of (%)');if(!c)missing.push('"Made in"');else if(c.s==null)missing.push('data on '+c.n);if(!b)missing.push('brand');else if(b.s==null)missing.push('data on this brand');
+return{f,plastic,blend,env,skin,work,c,b,parts,total,missing,certs,fins};
+}
+const TIP={ocotton:'Great choice for everyday clothes.',cotton:'OK – better if organic (GOTS) or second-hand.',linen:'Great choice, especially for summer.',hemp:'Great choice – very strong.',merino:'Good choice – look for "mulesing-free" or RWS.',cashmere:'Only if recycled or with the Good Cashmere Standard – cheap cashmere is a warning sign.',wool:'Good choice – look for RWS (Responsible Wool Standard).',silk:'OK for special pieces; wash it carefully.',lyocell:'Great choice – the best fibre made from wood.',modal:'Good choice – best if it says Lenzing or TENCEL Modal.',viscose:'Not great – choose lyocell or LENZING EcoVero instead.',rpoly:'Better than new polyester, but still plastic. OK for sport and rain clothes.',poly:'Avoid for everyday clothes. It only makes sense for sport or rain clothes.',nylon:'Avoid if you can – recycled nylon (ECONYL) is better.',acrylic:'Avoid – choose wool or cotton jumpers instead.',pu:'Avoid – fake leather that cracks and ends up as waste.',leather:'OK if you\'ll wear it for years – look for LWG or vegetable-tanned.',elastane:'Fine up to 5% for comfort; more makes it hard to recycle.'};
+const SIMPLE={ocotton:['Natural',0,'Grown without harmful sprays. Soft and kind to skin.'],cotton:['Natural',1,'Natural and soft, but needs a lot of water (about 2,700 litres for one T-shirt) and chemical sprays.'],linen:['Natural',0,'Made from a plant that needs little water. Strong, and cool in summer.'],hemp:['Natural',0,'Grows fast with little water. Very strong.'],merino:['Natural',0,'Soft wool. Keeps you warm and doesn\'t smell.'],cashmere:['Natural',1,'Very soft, but cheap cashmere damages the land where the goats live. Wears out fast.'],wool:['Natural',0,'Warm and lasts a long time. Can itch a little.'],silk:['Natural',1,'Smooth and soft, but delicate.'],lyocell:['From wood',0,'Made from wood in a clean process. Soft and lets your skin breathe.'],modal:['From wood',0,'Made from wood. Very soft.'],viscose:['From wood',1,'Made from wood with strong chemicals that can pollute rivers. Gets weak when wet.'],rpoly:['Plastic',1,'Plastic made from old bottles. Better than new plastic, but still lets out tiny plastic bits.'],poly:['Plastic',2,'Plastic made from oil. Doesn\'t let your skin breathe and lets out tiny plastic bits in the wash.'],nylon:['Plastic',2,'Plastic made from oil. Strong, but doesn\'t let your skin breathe.'],acrylic:['Plastic',2,'Cheap plastic "fake wool". Gets bobbles fast and lets out lots of plastic bits.'],pu:['Plastic',2,'Plastic "fake leather". Cracks and peels after a few years.'],leather:['Animal',1,'Lasts for years, but has a big impact on the climate.'],elastane:['Plastic',1,'Stretchy plastic. A little (up to 5%) is fine.']};
+const DOT=['var(--g)','var(--o)','var(--r)'],DOTT=['var(--exT)','var(--oT)','var(--rT)'],WORD=['Good','OK','Bad'];
+const ALT2={top:[{name:'Organic cotton T-shirt',brand:'Armedangels',comp:'100% organic cotton',country:'Portugal',certs:['GOTS']},{name:'Linen T-shirt made in Europe',comp:'100% linen',country:'Portugal'},{name:'Second-hand T-shirt',sh:1}],
+under:[{name:'Organic cotton underwear',comp:'95% organic cotton, 5% elastane',country:'Portugal',certs:['GOTS','OEKO-TEX']},{name:'Merino underwear',comp:'100% merino wool',country:'Italy',p:3}],
+active:[{name:'Merino sports top',comp:'100% merino wool',country:'Portugal',p:3},{name:'Patagonia sportswear',brand:'Patagonia',comp:'100% recycled polyester',country:'Vietnam',certs:['Fair Trade']},{name:'Second-hand sportswear',sh:1}],
+jeans:[{name:'Organic cotton jeans',brand:'Armedangels',comp:'99% organic cotton, 1% elastane',country:'Tunisia',certs:['GOTS']},{name:'Second-hand jeans',sh:1}],
+knit:[{name:'Merino wool jumper',comp:'100% merino wool',country:'Italy',p:3},{name:'Organic cotton knit',brand:'Armedangels',comp:'100% organic cotton',country:'Portugal',certs:['GOTS']},{name:'Second-hand jumper',sh:1}],
+shirt:[{name:'Linen shirt',comp:'100% linen',country:'Portugal'},{name:'Organic cotton shirt',brand:'Armedangels',comp:'100% organic cotton',country:'Portugal',certs:['GOTS']},{name:'Second-hand shirt',sh:1}],
+outer:[{name:'Wool coat made in Italy',comp:'80% wool, 20% polyamide',country:'Italy',p:3},{name:'Patagonia jacket',brand:'Patagonia',comp:'100% recycled polyester',country:'Vietnam',certs:['Fair Trade']},{name:'Second-hand coat',sh:1}]};
+const ICON={planet:'<circle cx="12" cy="12" r="9"/><path d="M3.5 9h17M3.5 15h17M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',drop:'<path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/>',people:'<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6"/><circle cx="17" cy="9" r="2.4"/><path d="M15.5 14.2c3 .2 5.5 2.6 5.5 5.8"/>',shop:'<path d="M4 9h16l-1 11H5L4 9z"/><path d="M8 9V7a4 4 0 0 1 8 0v2"/>',recycle:'<path d="M7 19H4l3-5M17 19h3l-3-5M12 4l-2 3.5M12 4l2 3.5M8 12l-2-3.5M16 12l2-3.5M9 19h6"/>',skin:'<path d="M12 21c-4-3-7-6-7-10a7 7 0 0 1 14 0c0 4-3 7-7 10z"/><path d="M9 11h6"/>',time:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',flask:'<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/>',badge:'<circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 21l5-3 5 3-1.5-7"/>',deal:'<path d="M3 12l4-4 4 3 4-3 6 6-4 4-3-2-3 2-4-4z"/>'};
+const ico=n=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[n]}</svg>`;
+function pros(a){
+const neg=[],pos=[];const add=(arr,icon,t,v,lv,txt)=>arr.push({icon,t,v,lv,txt});
+if(a.f.length){const main=SIMPLE[a.f[0][0]];
+const pv=a.plastic>=20?`${a.plastic}% plastic`:F[a.f[0][0]].n,ptxt=a.plastic>=50?'Most of it is plastic made from oil. It will stay on Earth for hundreds of years.':a.plastic>=20?`It's ${a.plastic}% plastic made from oil, mixed with ${F[a.f[0][0]].n.toLowerCase()}. ${main[2]}`:main[2];
+if(a.env<50)add(neg,'planet','Bad for the planet',pv,2,ptxt);
+else if(a.env<70)add(neg,'planet','Not great for the planet',pv,1,ptxt);
+else add(pos,'planet','Good for the planet',F[a.f[0][0]].n,0,main[2]);
+if(a.plastic>=20)add(neg,'drop','Tiny plastic bits','Every wash',a.plastic>=50?2:1,'Each time you wash it, it lets out tiny bits of plastic. They end up in rivers, the sea and our food.');
+if(a.blend)add(neg,'recycle','Can\'t be recycled','Mixed fibres',2,'Natural and plastic fibres are mixed together and can\'t be separated, so it will end up as waste.');
+else if(a.plastic===0)add(pos,'recycle','No plastic','0%',0,'No plastic fibres, so no plastic bits in the wash.');
+const br=a.plastic>=50?2:a.plastic>=20?1:Math.max(...a.f.filter(([,x])=>x>=20).map(([k])=>SKIN[k][0]));
+if(br===1)add(neg,'skin','Breathes less','Part plastic',1,'The plastic part keeps some heat and sweat on your skin.');
+if(br===2)add(neg,'skin','Doesn\'t breathe','Sweaty',2,'Plastic fibres keep heat and sweat on your skin, so you sweat more and it smells faster.');
+else if(br===0)add(pos,'skin','Breathes well','Comfy',0,'Lets heat and sweat out. Nice on your skin.');
+const dur=Math.round(a.f.reduce((s,[k,x])=>s+F[k].d*x/100,0));
+if(dur<50)add(neg,'time','Won\'t last long','Bobbles, holes',2,'These fibres wear out fast. It may look old after a few washes.');
+else if(dur>=75)add(pos,'time','Lasts a long time','Strong',0,'Strong fibres. With good care you can wear it for years.');
+for(const fi of a.fins)add(neg,'flask','Chemical finish',fi[1].split(' ')[0],1,fi[2]);
+}
+if(a.c&&a.c.s!=null){const c=a.c;
+const txt=[c.fl[0]===2?'Forced labour has been reported in clothes factories here.':'',c.cl[0]===2?'Child labour has been reported in clothes factories here.':'',c.wage[0]===2?'Pay is very low – much less than what people need to live.':'',c.s>=60?'Laws here protect workers well.':''].filter(Boolean).join(' ');
+if(c.s<35)add(neg,'people','Child or forced labour risk','Made in '+c.n,2,txt+' This is the risk for clothes made in this country, not proof about this item.');
+else if(c.s<60)add(neg,'people','Some risk for workers','Made in '+c.n,1,(txt||'Some problems with pay and working hours are reported here.')+' This is a risk, not proof about this item.');
+else add(pos,'people','Workers well protected','Made in '+c.n,0,txt||'Good labour laws.')}
+if(a.b&&a.b.s!=null){const b=a.b,cs=b.cases||[];
+if(cs.length)add(neg,'shop','Brand caught exploiting workers',`${cs.length} case${cs.length>1?'s':''}`,2,cs.map(x=>(x[0]?x[0]+': ':'')+x[1]).join('\n'));
+else if(b.s>=75)add(pos,'shop','Fair brand','No scandals found',0,b.t);
+if(a.c&&a.c.acc&&b.acc===false)add(neg,'deal','Didn\'t sign the safety deal','Factory safety',2,`${b.full} has not signed the safety deal (International Accord) that protects factory workers in ${a.c.n}.`);
+if(a.c&&a.c.acc&&b.acc===true)add(pos,'deal','Signed the safety deal','Factory safety',0,`${b.full} signed the safety deal (International Accord) with unions to keep factories in ${a.c.n} safe.`);
+if(b.disc==='item')add(pos,'badge','Shows its factory','Open',0,'The brand shows the name and address of the factory for this item on its website.')}
+for(const c of a.certs){if(c[1]==='OEKO-TEX')add(pos,'badge','Tested for harmful stuff','OEKO-TEX',0,'Checked for chemicals that are bad for your skin.');else if(c[3]>=6)add(pos,'badge','Certified',c[1],0,c[2]);else if(/own label/.test(c[2]))add(neg,'badge','Brand\'s own green label',c[1],1,'This is the brand\'s own label, not checked by anyone independent.')}
+neg.sort((x,y)=>y.lv-x.lv);return{neg,pos};
+}
+const rowH=x=>`<details class="yrow"><summary><span class="yi" style="color:${DOT[x.lv]}">${ico(x.icon)}</span><span class="yt"><b>${esc(x.t)}</b><small>${esc(x.v)}</small></span><i class="yd" style="background:${DOT[x.lv]}"></i></summary><p>${esc(x.txt).replace(/\n/g,'<br><br>')}</p></details>`;
+let cur=null;
+const KV=(t,lv,p,raw)=>`<div class="kv" style="--c:${lv==null?'transparent':RC[lv]}"><b>${t}</b><i class="dot"></i><p>${raw?p:esc(p)}</p></div>`;
+const S=(title,sub,v,body)=>`<details><summary><div><b>${title}</b><span>${sub}</span></div>${v!=null?`<span class="badge" style="--c:${lvl(v).c}">${v}</span>`:'<span></span>'}</summary><div class="body">${body}</div></details>`;
+// ---------- short "why" summary, what we read, alternatives with price filter ----------
+const DOLW="This is a documented risk in the country's garment sector, not proof about this specific garment.";
+function whyList(a){const li=(c,h,small)=>`<li style="--c:${c}">${h}${small?`<small>${small}</small>`:''}</li>`;const out=[];
+for(const [k,x] of a.f){const sm=SIMPLE[k];out.push(li(DOT[sm[1]],`<b>${Math.round(x)}% ${esc(F[k].n.toLowerCase())}</b> – ${esc(sm[2])}`))}
+if(a.c&&a.c.s!=null){const c=a.c,dol=[c.cl[0]===2&&c.cl[1].startsWith(DOL)?'child labour':'',c.fl[0]===2&&c.fl[1].startsWith(DOL)?'forced labour':''].filter(Boolean);
+if(dol.length)out.push(li('var(--r)',`<b>Made in ${esc(c.n)}</b> – ${cap(dol.join(' and '))} documented in clothes made here (US Department of Labor list, 2024).`,DOLW));
+else if(c.s<60)out.push(li('var(--o)',`<b>Made in ${esc(c.n)}</b> – not on the US Department of Labor list for clothes, but there are problems with pay or workers' rights.`,'A risk for the country, not proof about this item.'));
+else out.push(li('var(--g)',`<b>Made in ${esc(c.n)}</b> – not on the US Department of Labor list for clothes; good labour laws.`))}
+else out.push(li('var(--soft)',`<b>"Made in" not read</b> – photograph that line to see the risk for workers.`));
+if(a.b&&a.b.s!=null){const b=a.b,cs=(b.cases||[]).length;out.push(li(b.s<35?'var(--r)':b.s<60?'var(--o)':'var(--g)',`<b>${esc(b.full)}</b> – ${esc(b.t)}${cs?` ${cs} known case${cs>1?'s':''} of worker exploitation.`:''}`,`Brand score ${b.s}/100 – demo data.`))}
+return out.join('')}
+let altMode='any';
+function altP(x){if(x.sh)return 1;if(x.p)return x.p;if(x.brand){const b=brand(x.brand);if(b&&BT[b.full])return BT[b.full][1]}return 2}
+function altsHTML(r,a){const all=ALT2[r.type]||ALT2.top,mine=a.b&&BT[a.b.full]?BT[a.b.full][1]:2;
+const list=altMode==='any'?all:all.filter(x=>altP(x)<=mine);
+let h=`<div class="chips" role="group" aria-label="Filter alternatives by price">${[['any','Any price'],['same','Same price or cheaper']].map(([k,l])=>`<button type="button" class="chip${altMode===k?' on':''}" aria-pressed="${altMode===k}" data-alt="${k}">${l}</button>`).join('')}</div>`;
+if(!list.length)return h+`<p class="src">No alternative at this price yet – try "Any price".</p>`;
+return h+`<div class="yalts">${list.map(x=>{const pr='€'.repeat(altP(x));if(x.sh)return`<div class="yalt"><i style="background:var(--g)"></i><b>${esc(x.name)}</b><span>Best choice · ${pr} · Vinted, thrift shops</span></div>`;const s=analyse({...x,type:r.type}).total,L=lvl(s);return`<div class="yalt"><i style="background:${L.c}"></i><b>${esc(x.name)}</b><span>${s}/100 · ${L.w} · ${pr}${x.brand?' · '+esc(x.brand):''}</span><small>${esc(x.comp)} · Made in ${esc(x.country)}</small></div>`}).join('')}</div>`}
+function show(r,save){
+cur=r;const a=analyse(r);
+if(a.total==null&&!r.brand){status('err','We couldn\'t read this label. Get closer, make it flat and check the text is sharp.');return}
+const type=GT[r.type]||'garment';
+const title=r.product||(r.desc?cap(r.desc):cap(type));
+const meta=[r.ref&&('Ref. '+r.ref),r.size&&('Size '+r.size)].filter(Boolean).join(' · ');
+const q=encodeURIComponent([r.brand,r.ref||r.product||r.desc].filter(Boolean).join(' '));
+const imgs=(r.imgs||[]).slice(-4);
+const L0=a.total!=null?lvl(a.total):null,C=2*Math.PI*52;
+let h=`<button class="back" id="back">← Back</button>
+<div class="rhero" style="--lc:${L0?L0.c:'var(--soft)'};--lfg:${L0&&(L0.w==='Good'||L0.w==='Poor')?'#111413':'#fff'}">
+<div class="ring" role="img" aria-label="${L0?`Score ${a.total} out of 100: ${L0.w}`:'No score yet'}"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" class="rt"/><circle cx="60" cy="60" r="52" class="rv" style="stroke-dasharray:${C};stroke-dashoffset:${C}" data-off="${L0?C*(1-a.total/100):C}"/></svg><div class="rn"><b id="rnum" data-v="${a.total??''}">${a.total!=null?0:'–'}</b><small>/100</small></div></div>
+<div class="rtx"><h2 id="restitle" tabindex="-1">${esc(title)}</h2><span>${esc(r.brand||'Unknown brand')}${meta?' · '+esc(meta):''}</span>
+${L0?`<div class="yscore"><strong>${a.total}/100</strong><em class="vpill">${L0.w}</em></div>`:''}</div>
+${imgs.length?`<div class="rthumbs">${imgs.map((u,i)=>`<img src="${esc(u)}" alt="Photo ${i+1} you scanned">`).join('')}</div>`:''}
+<div class="parts">${[['Materials',a.env],['Workers',a.work],['Brand',a.b&&a.b.s],['Skin & durability',a.skin]].map(([n,v])=>`<div class="pt"><span>${n}</span><div class="pb"><i style="--w:${v==null?0:v}%;background:${v==null?'transparent':sc(v)}"></i></div><b>${v==null?'n/a':v}</b></div>`).join('')}</div>
+</div>`;
+const rd=(ok,label,val)=>ok?`<span>✓ ${label}: ${esc(val)}</span>`:`<span class="no">${label}: not found</span>`;
+h+=`<div class="read" aria-label="What we read">${rd(!!r.brand,'Brand',r.brand)}${rd(a.f.length>0,'Made of',a.f.map(([k,x])=>Math.round(x)+'% '+F[k].n.split(' / ')[0].toLowerCase()).join(', '))}${rd(!!r.country,'Made in',a.c?a.c.n:r.country)}<button type="button" id="editread">Edit</button></div>`;
+if(r.ref&&r.brand)h+=`<a class="find" href="https://www.google.com/search?q=${q}" target="_blank" rel="noopener noreferrer">Find this exact product ↗</a>`;
+const ask=!a.f.length?'Take a close, flat photo of the lines with the percentages (e.g. "60% cotton").':!a.c?'Now photograph the "Made in" line to see the risk for workers.':'';
+if(ask)h+=`<div class="missing"><b>Next photo:</b> ${esc(ask)} Tap "Add more photos" – it adds to what we already read.</div>`;
+else if(a.missing.length)h+=`<div class="missing">We have no data on: ${esc(a.missing.join(', '))}.</div>`;
+if(a.total!=null)h+=`<div class="why"><h3>Why it's ${lvl(a.total).w.toLowerCase()}</h3><ul>${whyList(a)}</ul></div>`;
+if(a.f.length){h+=`<h3>What it's made of</h3><div class="ylist">${a.f.map(([k,x])=>{const sm=SIMPLE[k];return`<details class="yrow"><summary><span class="ypct">${Math.round(x)}%</span><span class="yt"><b>${F[k].n}</b><small>${sm[0]}</small></span><span class="yw" style="color:${DOTT[sm[1]]}">${WORD[sm[1]]}</span><i class="yd" style="background:${DOT[sm[1]]}"></i></summary><p>${esc(sm[2])} <b>Tip:</b> ${esc(TIP[k])}</p></details>`}).join('')}</div>`}
+const {neg,pos}=pros(a);
+if(neg.length)h+=`<h3>Negatives</h3><div class="ylist">${neg.map(rowH).join('')}</div>`;
+if(pos.length)h+=`<h3>Positives</h3><div class="ylist">${pos.map(rowH).join('')}</div>`;
+if(a.total!=null&&a.total<75)h+=`<h3>Better choices</h3><div id="alts">${altsHTML(r,a)}</div>`;
+h+=`<h3>More details</h3><div class="rows">`;
+if(a.c&&a.c.s!=null){const c=a.c;
+let body=`${c.hubs?KV('Where',null,'Main clothing areas: '+c.hubs+'.'):''}${KV('Who makes it',null,c.who)}${KV('Forced labour',c.fl[0],c.fl[1])}${KV('Child labour',c.cl[0],c.cl[1])}${KV('Pay',c.wage[0],c.wage[1])}${c.ituc?KV('Right to join a union',c.ituc[0],'Workers\' rights ranking (ITUC): '+c.ituc[1]):''}${KV('Safety',c.safe[0],c.safe[1])}`;
+body+=`<p class="src">Sources: US Department of Labor (2024), ITUC, International Accord, news reports.</p>`;
+h+=S('Workers in '+esc(c.n),c.s<35?'High risk':c.s<60?'Some risk':'Low risk',null,body)}
+{const st=r.steps||{};const sew=st.sewing||r.country;
+const step=(n,v)=>`<div class="step${v?'':' na'}"><i></i><b>${n}</b><span>${v?esc(v):'Not on label'}</span></div>`;
+let body=`<div class="journey">${step('Fibre grown',st.fibre)}${step('Fabric made',st.fabric)}${step('Dyed',st.dyeing)}${step('Sewn',sew)}</div>`;
+if(r.factory)body+=KV('Factory on the label',0,esc(r.factory)+` <a href="https://opensupplyhub.org/facilities?q=${encodeURIComponent(r.factory)}" target="_blank" rel="noopener noreferrer">Look it up ↗</a>`,true);
+else{const hm=a.b&&a.b.disc==='item';
+body+=KV('The exact factory',hm?0:1,hm?`${esc(a.b.full)} shows the factory name, address and number of workers for each item on its website. In the shop, scan the price tag with the H&M app.`:`Not on this label. In France, brands must show online where the fabric was made, dyed and sewn.`,true);
+if(a.b&&a.b.s!=null&&!hm)body+=KV('Find the brand\'s factories',null,`Open Supply Hub is a free map of clothing factories. <a href="https://opensupplyhub.org/facilities?q=${encodeURIComponent(a.b.full)}" target="_blank" rel="noopener noreferrer">Search ${esc(a.b.full)} ↗</a>`,true)}
+body+=`<p class="src">"Made in" only tells you where it was sewn. The fabric can come from another country.</p>`;
+h+=S('Factory & journey',r.factory?'Factory found':'Where it was made',null,body)}
+if(a.b&&a.b.s!=null){const b=a.b,cs=b.cases||[];
+let body=`<p style="margin:0 0 6px;font-size:15px">${esc(b.t)}</p>`+KV('Scandals with workers',cs.length?2:0,cs.length?`${cs.length} known case${cs.length>1?'s':''}:`:'We found no big case – but that\'s not a guarantee.');
+body+=cs.length?`<ul class="cases">${cs.map(c=>`<li>${c[0]?`<b>${esc(c[0])}</b> `:''}${esc(c[1])}</li>`).join('')}</ul>`:'';
+body+=`<p class="src">Cases from courts, governments, NGOs and news (Reuters, BBC, Clean Clothes Campaign). Brand scores are partly estimates in this prototype.</p>`;
+h+=S('About '+esc(b.full),cs.length?`${cs.length} scandal${cs.length>1?'s':''}`:'No big scandal found',b.s,body)}
+if(a.f.length){const main=a.f[0][0];
+let body=KV('Wash it like this',null,CARE[main]+(a.f.some(([k])=>k==='elastane')&&main!=='elastane'?' '+CARE.elastane:''));
+body+=KV('When you don\'t want it anymore',a.blend||a.plastic>=50?2:0,a.blend||a.plastic>=50?'It can\'t be recycled: sell it or give it away while it\'s still good.':'Sell it or give it away. Natural fibres can be recycled.');
+body+=KV('Price per wear',null,'A €30 T-shirt worn 60 times costs 50 cents each time. An €8 T-shirt worn 5 times costs €1.60 each time.');
+h+=S('Care tips','Make it last longer',null,body)}
+h+=`</div>`;
+h+=`<details class="fix" id="fixd"><summary>Something wrong? Fix it</summary><form id="fixf"><label>Brand<input name="brand" value="${esc(r.brand||'')}" autocomplete="off"></label><label>Made of<input name="comp" value="${esc(r.comp||'')}" placeholder="e.g. 60% cotton, 40% polyester" autocomplete="off"></label><label>Made in<input name="country" value="${esc(r.country||'')}" placeholder="e.g. Bangladesh" autocomplete="off"></label><button class="btn">Update</button></form></details>`;
+h+=`<div class="actbar"><label class="abtn dark">+ Add photos<input type="file" accept="image/*" multiple id="photo2" aria-label="Add more photos of this garment"></label><button class="abtn" id="again">New scan</button></div>`;
+$('result').innerHTML=h;$('result').hidden=false;$('home').hidden=true;status('');
+$('back').onclick=()=>{cur=null;$('result').hidden=true;$('home').hidden=false;window.scrollTo({top:0})};
+$('again').onclick=()=>{cur=null;if($('brandMiss'))$('brandMiss').value='';$('result').hidden=true;$('home').hidden=false;$('lab').scrollIntoView()};
+$('photo2').addEventListener('change',e=>handle(e,true));
+$('editread').onclick=()=>{const d=$('fixd');d.open=true;d.scrollIntoView({behavior:'smooth',block:'center'});const i=d.querySelector('input');if(i)i.focus({preventScroll:true})};
+$('fixf').addEventListener('submit',e=>{e.preventDefault();const fd=new FormData(e.target);show({...r,brand:fd.get('brand').trim(),comp:fd.get('comp').trim(),country:fd.get('country').trim()},true)});
+if(save)addRecent({brand:r.brand||'',product:title,comp:r.comp||'',country:r.country||'',type:r.type,ref:r.ref||'',size:r.size||'',desc:r.desc||'',certs:r.certs||[],finishes:r.finishes||[],steps:r.steps||{},factory:r.factory||'',total:a.total});
+window.scrollTo({top:0});
+const rt=$('restitle');if(rt)rt.focus({preventScroll:true});
+animateScore();
+}
+function animateScore(){const v=$('rnum'),c=document.querySelector('.ring .rv');if(!v||!c)return;const tgt=+v.dataset.v;const red=matchMedia('(prefers-reduced-motion: reduce)').matches;
+requestAnimationFrame(()=>requestAnimationFrame(()=>{c.style.strokeDashoffset=c.dataset.off;document.querySelectorAll('.pb i').forEach(x=>x.classList.add('go'))}));
+if(!v.dataset.v)return;if(red){v.textContent=tgt;return}const t0=performance.now();const step=t=>{const k=Math.min(1,(t-t0)/900);v.textContent=Math.round(tgt*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
+$('result').addEventListener('click',e=>{const b=e.target.closest('[data-alt]');if(!b||!cur)return;altMode=b.dataset.alt;$('alts').innerHTML=altsHTML(cur,analyse(cur))});
+function stepTo(n){document.querySelectorAll('.psteps li').forEach(li=>{const k=+li.dataset.s;li.className=k<n?'done':k===n?'now':''})}
+function status(kind,txt,img){const st=$('status');st.className='status'+(kind?' on':'')+(kind==='err'?' err':'');if(txt)$('statusTxt').textContent=txt;if(img!==undefined)$('thumbImg').src=img}
+const DEMOS=[
+{id:'d1',brand:'SHEIN',product:'Ribbed crop top',ref:'sz2311045',size:'S',desc:'ribbed crop top',comp:'95% polyester, 5% elastane',country:'China',type:'top',lines:['95% polyester','5% elastane','Made in China']},
+{id:'d2',brand:'Zara',product:'Poplin shirt',ref:'7545/032/250',size:'M',desc:'poplin shirt',comp:'60% cotton, 40% polyester',country:'Bangladesh',type:'shirt',finishes:['easy care'],lines:['60% cotton','40% polyester','Made in Bangladesh']},
+{id:'d3',brand:'H&M',product:'Regular fit T-shirt',ref:'0570002001',size:'M',desc:'crew-neck T-shirt',comp:'100% cotton',country:'India',type:'top',lines:['100% cotton','Made in India']},
+{id:'d4',brand:'Armedangels',product:'Basic T-shirt',ref:'30001234',size:'M',desc:'crew-neck T-shirt',comp:'100% organic cotton',country:'Portugal',type:'top',certs:['GOTS','OEKO-TEX'],lines:['100% organic cotton','GOTS','Made in Portugal']}
+];
+$('demos').innerHTML=DEMOS.map(d=>`<button class="demo" data-d="${d.id}"><strong>${d.brand.toUpperCase()}</strong>${d.lines.join('<br>')}</button>`).join('');
+const demoImg='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 72"><rect width="72" height="72" fill="#f5f7f6"/><rect x="16" y="10" width="40" height="52" rx="2" fill="#fff" stroke="#ccc"/><rect x="20" y="14" width="32" height="44" fill="none" stroke="#ddd" stroke-dasharray="3 2"/><g fill="#999"><rect x="24" y="22" width="24" height="4"/><rect x="24" y="32" width="18" height="3"/><rect x="24" y="39" width="21" height="3"/><rect x="24" y="48" width="15" height="3"/></g></svg>');
+$('demos').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b)return;const d=DEMOS.find(x=>x.id===b.dataset.d);status('on','Reading the demo label…',demoImg);stepTo(2);setTimeout(()=>stepTo(3),500);setTimeout(()=>show({...d,imgs:[demoImg]},true),900)});
+let recent=[];try{recent=JSON.parse(localStorage.getItem('tagged-scans3')||'[]')}catch(e){recent=[]}
+function drawRecent(){$('recent').hidden=!recent.length;
+const sc=recent.filter(x=>x.total!=null).map(x=>+x.total),avg=sc.length?Math.round(sc.reduce((a,b)=>a+b,0)/sc.length):null;
+$('wardrobe').innerHTML=avg==null?'':`<div class="wscore" style="--c:${lvl(avg).c}"><b>${avg}</b><span><strong>Wardrobe score</strong>Average of your ${sc.length} scanned item${sc.length>1?'s':''} · ${lvl(avg).s}</span></div>`;
+$('recentList').innerHTML=recent.map((x,i)=>`<button data-i="${i}"><span class="rd" style="background:${x.total==null?'var(--soft)':lvl(+x.total).c}">${x.total==null?'?':esc(x.total)}</span><span>${esc(x.brand||'Unknown brand')} · ${esc(x.product||'')}<br><small style="color:var(--soft)">${esc(x.comp)}${x.country?' · '+esc(x.country):''}</small></span></button>`).join('')}
+function addRecent(x){recent=[x,...recent.filter(y=>!(y.brand===x.brand&&y.comp===x.comp&&y.country===x.country&&y.ref===x.ref))].slice(0,12);try{localStorage.setItem('tagged-scans3',JSON.stringify(recent))}catch(e){}drawRecent()}
+$('recentList').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(!b)return;const x=recent[+b.dataset.i];if(x)show({...x},false)});
+// ---------- scanning: one ready-to-use reader, several tries per photo ----------
+// ---------- AI reading: Claude looks at the photos ----------
+let AI=null,aiImages=false;
+// wait for Claude's page bridge (it can arrive a moment after load), then switch AI reading on
+let API=false;
+// on our own website (e.g. Netlify) a small server function reads the photos with Claude
+const apiCheck=(async()=>{if(!/^https?:/.test(location.protocol))return false;try{const r=await fetch('/api/read-label',{method:'GET',cache:'no-store'});if(r.ok){const j=await r.json();if(j&&j.ok){API=true;return true}}}catch(e){}return false})();
+const aiInit=(async()=>{if(await apiCheck){$('ready').textContent='AI reading on – works with wrinkled, rotated or multilingual labels';$('ready').classList.add('ok');return}
+for(let i=0;i<60&&!(window.claude&&window.claude.use);i++)await new Promise(r=>setTimeout(r,100));
+try{const sm=window.claude&&window.claude.use?await window.claude.use('sample'):null;if(sm){const lim=await sm.limits();if(lim&&lim.images){AI=sm;aiImages=true}}}catch(e){}
+if(aiImages){$('ready').textContent='AI reading on – works with wrinkled, rotated or multilingual labels';$('ready').classList.add('ok')}})();
+const AI_PROMPT=`You read photos of clothing labels (sewn-in care labels, both sides, hang tags, or the garment). The photos may be wrinkled, blurry, rotated, upside down, multilingual, or show white text on a dark label.
+Extract ONLY what is actually printed. Never guess: use null or [] when something is not visible.
+Rules:
+- composition: fibre percentages of the main fabric (shell/outer). Translate fibre names to English (cotone/coton/algodón/Baumwolle→cotton, poliestere/polyester→polyester, Polyamid/poliammide→nylon, elastan/elastam→elastane, viscosa→viscose, lino→linen, lana→wool). Mark organic cotton and recycled polyester when the label says so. List each fibre once even if repeated in several languages. Format exactly like "60% cotton, 40% polyester".
+- country: the country after "Made in" / "Fabbricato in" / "Hecho en" / "Fabriqué en" / "Hergestellt in", in English.
+- brand: only if a brand name is printed.
+- reference: article/ref/style number if printed.
+- certifications: e.g. GOTS, OEKO-TEX, Fairtrade, Fair Wear, GRS, Better Cotton, Join Life, Conscious – only if printed.
+- finishes: e.g. "easy care", "water repellent", "wash before wearing" – only if printed.
+- type: one of top, under, active, jeans, knit, shirt, outer – only if clear from the photos, else null.
+- desc: 2-4 words describing the garment if a garment is visible, else null.
+- confidence: high, medium or low for the composition and country.
+- missing: list what you could not read among "composition", "country", "brand".
+Answer with JSON only: {"brand":string|null,"composition":string|null,"country":string|null,"reference":string|null,"certifications":string[],"finishes":string[],"type":string|null,"desc":string|null,"confidence":"high"|"medium"|"low","missing":string[]}`;
+const b64of=b=>new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>res(String(fr.result).split(',')[1]);fr.onerror=rej;fr.readAsDataURL(b)});
+async function apiRead(blobs){const images=await Promise.all(blobs.slice(0,4).map(async b=>({media_type:b.type||'image/jpeg',data:await b64of(b)})));
+const r=await fetch('/api/read-label',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({images})});const j=await r.json();if(!r.ok||!j.result)throw new Error(j.error||'api');return j.result}
+async function aiRead(blobs){const out=API?await apiRead(blobs):await AI.json(AI_PROMPT,{images:blobs,modelTier:'default'});const v=typeof out==='string'?JSON.parse(out):out;
+const T=['top','under','active','jeans','knit','shirt','outer'];
+return{brand:v.brand||'',composition:v.composition||'',country:v.country||'',reference:v.reference||'',certifications:Array.isArray(v.certifications)?v.certifications:[],finishes:Array.isArray(v.finishes)?v.finishes:[],type:T.includes(v.type)?v.type:'',desc:v.desc||'',confidence:v.confidence||''}}
+let tessP=null;
+function loadTess(){if(window.Tesseract)return Promise.resolve();if(tessP)return tessP;tessP=new Promise((res,rej)=>{const sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';sc.onload=()=>res();sc.onerror=()=>{tessP=null;rej(new Error('ocr'))};document.head.appendChild(sc)});return tessP}
+let workerP=null;
+function getWorker(){if(!workerP){workerP=loadTess().then(()=>window.Tesseract.createWorker('eng'));workerP.catch(()=>{workerP=null})}return workerP}
+const BAD_ALIAS=new Set(['only','next','coast','oasis','boss','vans','lee','gu','hm','cos','vi','gap','vila','selected','arket','monki','weekday','dixie','sisley','reebok','dockers','debenhams']);
+const COUNTRY_WORDS=[...Object.keys(C),...EUC,...NEARC,...Object.keys(ALIAS)].sort((a,b)=>b.length-a.length);
+// fix typical reading mistakes on care labels: "6096" → "60%", "C0TTON" → "COTTON"
+function cleanOcr(t){return String(t||'')
+.replace(/\b(\d{1,3})\s?(?:96|9\s?%|%o|X)(?=\s*[A-Za-zÀ-ÿ])/g,'$1% ')
+.replace(/([A-Za-zÀ-ÿ]\s+)(\d{1,3})(?:96|9%|%o)\b/g,'$1$2%')
+.replace(/[A-Za-z0-9]{4,}/g,w=>/[A-Za-z]{3}/.test(w)&&/\d/.test(w)&&!/^\d/.test(w)?w.replace(/0/g,'o').replace(/1/g,'l').replace(/5/g,'s'):w)}
+function readText(raw){
+raw=cleanOcr(raw);
+let t=norm(raw).replace(/(\d)\s*[°º]?\s*\/\s*[o0]\b/g,'$1%').replace(/(\d)\s*o\/o/g,'$1%').replace(/[|]/g,' ');
+const pairs=[];const seen=new Set();let tot=0;
+const tryRe=(re,pi,wi)=>{let m;while((m=re.exec(t))&&tot<100){const pct=parseFloat(m[pi].replace(',','.'));const words=' '+m[wi]+' ';if(!(pct>0&&pct<=100))continue;
+let k=null;for(const [s,kk] of SYN){if(s.length<3)continue;if(new RegExp('\\b'+s+'\\b').test(words)){k=kk;break}}
+if(!k)k=fibre(words,99);
+if(k&&!seen.has(k)){seen.add(k);pairs.push([k,pct]);tot+=pct}}};
+tryRe(/(\d{1,3}(?:[.,]\d)?)\s*%\s*([a-z][a-z \-]{1,30})/g,1,2);
+if(!pairs.length)tryRe(/([a-z][a-z \-]{1,30}?)\s*(\d{1,3}(?:[.,]\d)?)\s*%/g,2,1);
+const comp=pairs.map(([k,p])=>p+'% '+F[k].n.split(' / ')[0].toLowerCase()).join(', ');
+let country='';const mm=t.match(/(?:made in|fabbricato in|prodotto in|hecho en|fabricado en|fabrique en|fabrique au|fabrique aux|hergestellt in|fabricado em|vervaardigd in|wyprodukowano w)\s+([a-z ]{3,25})/);
+const scanC=s=>{for(const w of COUNTRY_WORDS)if(new RegExp('\\b'+w+'\\b').test(s))return w;return ''};
+if(mm)country=scanC(mm[1]);if(!country)country=scanC(t);
+if(country){const k=ALIAS[country]||country;country=cap(k)}
+let brandName='';outer:for(const x of B)for(const a of [...x.k].sort((p,q)=>q.length-p.length)){if(a.length<4&&a!=='h&m'||BAD_ALIAS.has(a))continue;if(new RegExp('(^|[^a-z])'+a.replace(/[.*+?^${}()|[\]\\&]/g,'\\$&')+'([^a-z]|$)').test(t)){brandName=a==='h&m'||a==='h & m'?'H&M':x.n===x.n.toUpperCase()?x.n:cap(a);break outer}}
+const ref=(raw.match(/\b(?:REF|ART|ART\.? ?NO|STYLE|MOD)\.?\s*[:#]?\s*([A-Z0-9][A-Z0-9\/\-]{4,})/i)||[])[1]||'';
+const certs=[];for(const c of CERT)if(c[0].test(t))certs.push(c[1]);
+const fins=[];for(const f of FIN)if(f[0].test(t))fins.push(f[1]);
+return{brand:brandName,composition:comp,country,reference:ref,certifications:certs,finishes:fins};
+}
+function variant(bmp,kind){
+const big=Math.max(bmp.width,bmp.height),sc=Math.min(1,1600/big)*(big<900?1.6:1),w=Math.round(bmp.width*sc),h=Math.round(bmp.height*sc),rot=kind==='r90'||kind==='r270';
+const cv=document.createElement('canvas');cv.width=rot?h:w;cv.height=rot?w:h;const cx=cv.getContext('2d',{willReadFrequently:true});
+if(kind==='r90'){cx.translate(h,0);cx.rotate(Math.PI/2)}else if(kind==='r270'){cx.translate(0,w);cx.rotate(-Math.PI/2)}else if(kind==='r180'){cx.translate(w,h);cx.rotate(Math.PI)}
+cx.filter='grayscale(1) contrast(1.5)';cx.drawImage(bmp,0,0,w,h);cx.setTransform(1,0,0,1,0,0);cx.filter='none';
+if(kind==='bin'||kind==='inv'){const d=cx.getImageData(0,0,cv.width,cv.height),p=d.data,hist=new Array(256).fill(0);for(let i=0;i<p.length;i+=4)hist[p[i]]++;
+let tot=p.length/4,sum=0,sB=0,wB=0,mx=0,th=128;for(let i=0;i<256;i++)sum+=i*hist[i];
+for(let i=0;i<256;i++){wB+=hist[i];if(!wB)continue;const wF=tot-wB;if(!wF)break;sB+=i*hist[i];const mB=sB/wB,mF=(sum-sB)/wF,v=wB*wF*(mB-mF)**2;if(v>mx){mx=v;th=i}}
+for(let i=0;i<p.length;i+=4){let v=p[i]>th?255:0;if(kind==='inv')v=255-v;p[i]=p[i+1]=p[i+2]=v}cx.putImageData(d,0,0)}
+return cv}
+const PASSES=[['plain','11','Reading the label…'],['bin','6','Sharpening the photo and reading again…'],['inv','6','Trying light text on a dark label…'],['r90','11','Trying the label turned sideways…'],['r270','11','Trying the other side…']];
+async function ocrRead(blobs,say){
+const w=await getWorker();let txt='';
+for(let i=0;i<blobs.length;i++){let bmp;try{bmp=await createImageBitmap(blobs[i])}catch(e){continue}
+for(const [kind,psm,msg] of PASSES){say(msg+(blobs.length>1?` (photo ${i+1} of ${blobs.length})`:''));
+await w.setParameters({tessedit_pageseg_mode:psm});const r=await w.recognize(variant(bmp,kind));txt+='\n'+r.data.text;
+const one=readText(r.data.text),all=readText(txt);if(one.composition||one.country||(all.composition&&all.country))break}}
+return txt;
+}
+async function shrink(file){
+try{const bmp=await createImageBitmap(file);const k=Math.min(1,1568/Math.max(bmp.width,bmp.height));const cv=document.createElement('canvas');cv.width=Math.round(bmp.width*k);cv.height=Math.round(bmp.height*k);const cx=cv.getContext('2d');cx.drawImage(bmp,0,0,cv.width,cv.height);
+const blob=await new Promise(res=>cv.toBlob(res,'image/jpeg',.9));return blob||file}catch(e){return file}
+}
+async function handle(e,merge){const files=[...(e.target.files||[])].slice(0,4);e.target.value='';if(files.length)return handleFiles(files,merge)}
+async function handleFiles(files,merge){
+const base=merge&&cur?{...cur}:null;const urls=files.map(f=>URL.createObjectURL(f));
+if(base){$('result').hidden=true;$('home').hidden=false}
+status('on',files.length>1?`Reading ${files.length} photos…`:'Reading the label…',urls[0]);
+const pick=(k,v)=>v!=null&&v!==''?v:(base?base[k]:'');
+const done=v=>{const arr=(k,x)=>[...new Set([...(base&&base[k]||[]),...(Array.isArray(x)?x:[])])];
+const r={brand:pick('brand',v.brand),product:base?base.product:'',ref:pick('ref',v.reference),size:base?base.size:'',comp:pick('comp',v.composition),country:pick('country',v.country),factory:base?base.factory:'',steps:base?base.steps:{},type:v.type||(base?base.type:'top'),desc:v.desc||(base?base.desc:''),certs:arr('certs',v.certifications),finishes:arr('finishes',v.finishes),imgs:[...(base&&base.imgs||[]),...urls]};show(r,true)};
+const fail=msg=>{if(base)show(base,false);status('err',msg);if(!base){const m=$('manual');if(m)m.open=true}};
+stepTo(1);
+try{const blobs=await Promise.all(files.map(shrink));stepTo(2);
+let v=null;
+await Promise.race([aiInit,new Promise(r=>setTimeout(r,8000))]);
+if(AI||API){try{status('on',files.length>1?`AI is reading ${files.length} photos…`:'AI is reading the label…');v=await aiRead(blobs)}catch(err){v=null}}
+if(!v){const txt=await ocrRead(blobs,m=>status('on',m));v=readText(txt)}
+const bm=$('brandMiss')?$('brandMiss').value.trim():'';if(!v.brand&&bm)v.brand=bm;
+stepTo(3);
+if(!v.brand&&!v.composition&&!v.country){fail('We couldn\'t read this label. Take a close, flat photo of the lines with the % and "Made in", in good light – or type it below.');return}
+done(v);
+}catch(err){fail('Reading the photo didn\'t work here. Type what the label says below, or tap a demo label.')}
+}
+$('photo').addEventListener('change',e=>handle(e,false));
+$('ctaScan').addEventListener('click',()=>{$('photo').click();$('lab').scrollIntoView({block:'start'})});
+$('brandList').innerHTML=[...new Set(B.flatMap(x=>x.k.filter(k=>k.length>2).map(k=>k.replace(/\b\w/g,c=>c.toUpperCase()))))].sort().map(n=>`<option value="${esc(n)}">`).join('');
+$('brandCount').textContent=new Set(B.flatMap(x=>x.k)).size+' brand names';
+$('manf').addEventListener('submit',e=>{e.preventDefault();const fd=new FormData(e.target);const r={brand:fd.get('brand').trim(),comp:fd.get('comp').trim(),country:fd.get('country').trim(),type:'top',imgs:[]};if(!r.brand&&!r.comp&&!r.country)return;show(r,true)});
+// ---------- Explore: fabrics and brands with filters ----------
+const FT={ocotton:'Natural',cotton:'Natural',linen:'Natural',hemp:'Natural',merino:'Animal',cashmere:'Animal',wool:'Animal',silk:'Animal',leather:'Animal',lyocell:'Wood-based',modal:'Wood-based',viscose:'Wood-based',rpoly:'Recycled',poly:'Synthetic',nylon:'Synthetic',acrylic:'Synthetic',pu:'Synthetic',elastane:'Synthetic'};
+let fF='All',bF='All',pF=0;
+
+const chipH=(list,curv,attr,lab)=>list.map(v=>`<button type="button" class="chip${v===curv?' on':''}" aria-pressed="${v===curv}" data-${attr}="${v}">${lab?lab(v):v}</button>`).join('');
+function drawExplore(){
+$('fchips').innerHTML=chipH(['All','Natural','Recycled','Wood-based','Synthetic','Animal'],fF,'ff');
+$('flist').innerHTML=Object.keys(F).filter(k=>fF==='All'||FT[k]===fF).sort((a,b)=>F[b].e-F[a].e).map(k=>`<div class="xrow"><div class="xh"><b>${esc(F[k].n)}<small>${FT[k]}</small></b><strong style="color:${tc(F[k].e)}">${F[k].e}/100</strong></div><div class="bar"><i style="width:${F[k].e}%;background:${sc(F[k].e)}"></i></div><p>${esc(SIMPLE[k][2])}</p></div>`).join('');
+$('bchips').innerHTML=chipH(['All','Fast fashion','Mid-range','Sportswear','Sustainable','Outdoor','Luxury'],bF,'bf');
+$('pchips').innerHTML=chipH([0,1,2,3],pF,'pf',v=>v?'€'.repeat(v):'Any price');
+const bl=B.filter(x=>BT[x.n]&&(bF==='All'||BT[x.n][0]===bF)&&(!pF||BT[x.n][1]===pF)).sort((a,b)=>b.s-a.s);
+$('blist').innerHTML=bl.length?bl.map(x=>`<div class="xrow"><div class="xh"><b>${esc(x.n)}<small>${BT[x.n][0]} · ${'€'.repeat(BT[x.n][1])}</small></b><strong style="color:${tc(x.s)}">${x.s}/100</strong></div><div class="bar"><i style="width:${x.s}%;background:${sc(x.s)}"></i></div><p>${esc(x.t)}${x.cases.length?` ${x.cases.length} known case${x.cases.length>1?'s':''} with workers.`:''} <button type="button" class="use" data-use="${esc(x.k[0])}">Use this brand</button></p></div>`).join(''):`<p class="src">No brands match these filters.</p>`}
+$('explore').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;
+if(d.tab){document.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-selected',String(x===t)));$('xf').hidden=d.tab!=='f';$('xb').hidden=d.tab!=='b'}
+if(d.ff){fF=d.ff;drawExplore()}if(d.bf){bF=d.bf;drawExplore()}if(d.pf!=null){pF=+d.pf;drawExplore()}
+if(d.use){const m=$('manual');m.open=true;const f=$('manf');const x=B.find(y=>y.k[0]===d.use);f.brand.value=x?(x.n.includes('(')?cap(d.use):x.n):d.use;m.scrollIntoView({behavior:'smooth',block:'center'});f.comp.focus({preventScroll:true})}});
+drawExplore();
+drawRecent();
+// get the reader ready in the background, so the first scan is quick
+setTimeout(()=>{if(AI||API)return;getWorker().then(()=>{if(!AI&&!API){$('ready').textContent='Basic reading on (text recognition) – for AI reading, open Tagged in Claude';$('ready').classList.add('ok')}}).catch(()=>{$('ready').textContent='The scanner could not load – you can still type the label below.'})},4000);
+}
+</script>
+</body>
+</html>
