@@ -32,3 +32,4 @@ La chiave API NON va mai scritta dentro index.html: si inserisce solo nelle impo
 - Modello più preciso (più caro): aggiungi la variabile `ANTHROPIC_MODEL` = `claude-sonnet-5-5` e rifai il deploy.
 - Se la riga dice "Basic reading on…", la funzione non è attiva: controlla che la chiave sia inserita e di aver rifatto il deploy.
 - Chiunque abbia il link può usare la scansione: il limite di spesa al punto 1.3 ti protegge.
+- 
